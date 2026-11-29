@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync, spawn } = require('child_process');
-const { git, isGitRepo, loadState, saveState } = require('./common');
+const { git, isGitRepo, loadState, saveState, norm } = require('./common');
 const { isWrite, heldByOther } = require('./lock');
 
 const FETCH_MS = 10 * 60 * 1000;
@@ -15,13 +15,16 @@ const OWN_CHANGE = /\bgit\b[^|;&\n]*\b(commit|merge|pull|rebase|cherry-pick|reve
 const ADDS_ONLY = /\bgit\b[^|;&\n]*\b(commit|cherry-pick|revert|am)\b/i;
 const GIT_ENV ={ ...process.env, GIT_TERMINAL_PROMPT: '0' };
 
+// Ključ je normalizovana putanja: Git Bash daje `c:/tmp/x`, a Edit `C:\tmp\x`. Sa dva ključa bi vlastiti commit
+// zapamtio novi HEAD pod jednim, a sljedeća izmjena bi pod drugim vidjela stari i javila „neko drugi je commitovao“.
 function load(sid, root) {
-  return loadState('sync', sid)[root] || {};
+  return loadState('sync', sid)[norm(root)] || {};
 }
 
 function save(sid, root, s) {
   const all = loadState('sync', sid);
-  all[root] = s;
+  delete all[root];
+  all[norm(root)] = s;
   saveState('sync', sid, all);
 }
 
