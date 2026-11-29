@@ -32,13 +32,18 @@ allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion, ToolSearch
    - Pitaj (AskUserQuestion): **"Ima li iz ove sesije opšta lekcija za `claude-licno/znanje/`?"** Ako vidiš kandidata (provjerena zamka ili lekcija koja važi i za druge projekte), navedi ga u pitanju jednom rečenicom. Opcije: "Ne" / "Da, zapiši".
    - Samo uz "Da": `git -C <claude-licno> pull --ff-only`, pa pogledaj `znanje/INDEX.md`. Ako kartica za tu temu već postoji, dopuni nju. Inače napravi `znanje/<tehnika|lekcije|istrazivanja>/<tema-kratko>.md`: zaglavlje između `---` linija sa poljima `tema`, `izvor` (projekat, commit ili datum sesije), `provjereno` (današnji datum), `vazi_do` (datum ili „dok se ne promijeni <alat/verzija>“) i `povjerljivo: ne`, pa 3–10 linija: šta je problem, šta radi, kako se provjerava. U `znanje/INDEX.md` dodaj red `putanja | tema | ključne riječi | provjereno` (fajla nema → napravi ga sa tim zaglavljem tabele). Zatim `git add`, commit `znanje: <tema>` i push u `claude-licno`.
    - Ne zapisuj lekciju koja ima lozinke, ključeve, lične podatke ili podatke klijenata, ni lekciju koja važi samo za ovaj projekat (ona ide u projekat: AGENTS.md, ADR ili STATUS).
-7b. **Prijedlog provjera** (samo prijedlog: ništa ne pokreći, provjere su duge i neke koštaju). Pogledaj izmjene ove sesije (commitovi iz koraka 5 i `git diff --stat` za njih) i dodaj u završnu poruku (korak 7) najviše **3** linije, po jednu rečenicu, samo za ono što važi:
+7b. **Prijedlog komande** (samo ponuda: ništa ne pokreći, provjere su duge i neke koštaju). Pogledaj ovu sesiju (commitovi iz koraka 5, `git diff --stat` za njih i šta se dešavalo) i u završnu poruku (korak 7) dodaj **najviše jednu** liniju, „<šta se desilo> → `/komanda`“. Uzmi prvu situaciju odozgo koja važi:
+   - nešto je radilo, a sada ne radi i nije popravljeno → `/vrati`;
    - dirani obračuni, novac, porezi, datumi ili rokovi → `/dubinska-provjera`;
    - mijenjani ekrani (css, html, komponente, `.tscn`), a najnoviji izvještaj izgleda u `docs/provjere/` je stariji od tih izmjena ili ga nema → `/provjera-izgleda`;
+   - u igri mijenjane brojke (cijene, ciljevi, protivnici) → `/balans`;
+   - u ovoj sesiji je završen milestone (`docs/BLUEPRINT.md`) → `/izdanje`;
+   - mobilni projekat (`android/`, `ios/`, `pubspec.yaml`, `export_presets.cfg` sa Androidom) a sljedeći korak je izdanje ili objava → `/mobile-check`;
    - u `~/.claude/pravila.log` ima novih grešaka od početka sesije (linije sa današnjim datumom koje nisu `sporo/`) → `/zdravlje` (iz project-guard);
-   - mijenjano ≥ 5 `.md` dokumenata, ili si u ovoj sesiji vidio da dva dokumenta tvrde suprotno → `/docs-audit`;
-   - mobilni projekat (`android/`, `ios/`, `pubspec.yaml`, `export_presets.cfg` sa Androidom) a sljedeći korak je izdanje ili objava → `/mobile-check`.
-   Ništa ne važi → bez ove linije. Isti prijedlog kao u prošloj sesiji (vidi STATUS) ne ponavljaj.
+   - isto pravilo je u ovoj sesiji prekršeno ili ponovljeno drugi put → `/pravilo-u-hook` (iz project-guard);
+   - dodana biblioteka ili donesena tehnička odluka bez zapisa u `docs/adr/` → `/adr`;
+   - mijenjano ≥ 5 `.md` dokumenata, ili si vidio da dva dokumenta tvrde suprotno → `/docs-audit`.
+   Ponudi samo komandu koja postoji u listi skillova ove sesije. Ništa ne važi → bez ove linije. Isti prijedlog kao u prošloj sesiji (vidi STATUS) ne ponavljaj, nego uzmi sljedeću situaciju.
 8. **Nova sesija sa sljedećim zadatkom:** samo ako je sve prije uspjelo: testovi prošli, `git status` čist i push urađen (ili repo nema `origin`). Ako su testovi pali, commit nije uspio, push nije uspio ili ga je korisnik odbio, ili „Sljedeće" u STATUS.md nema nijednu stavku, ovaj korak preskoči i idi na korak 9.
    - Uzmi prvu stavku iz „Sljedeće" u STATUS.md (bez rednog broja). Za pitanje je skrati na jednu rečenicu, a u prompt ide cijela.
    - Model i effort za nju odredi po **Preporuka modela** ispod.
@@ -67,7 +72,7 @@ Kad je prvi argument `auto` (`$ARGUMENTS`), ovo je pomoćna sesija iz `/pomocna`
 4. `git push -u origin HEAD`, pa `gh pr create --base <bazna> --title "<glavni commit>" --body "<commitovi i stanje testova>"` (opis završava linijom `🤖 Generated with [Claude Code](https://claude.com/claude-code)`), pa `gh pr merge <PR> --squash` (bez `--delete-branch`). Zatim provjeri `gh pr view <PR> --json state`: tek kad je `MERGED`, obriši granu `git push origin --delete <grana>` (greška znači da ju je GitHub već obrisao). Ako spajanje javi grešku (npr. mreža), a stanje je i dalje `OPEN`, ponovi `gh pr merge` jednom; i dalje nije `MERGED` → **Ne ide**. Granu nikad ne briši prije `MERGED`: brisanje zatvara PR bez spajanja.
 5. Završna poruka (kratko): PR link i šta je spojeno u <bazna>. Ako alati nisu učitani: ToolSearch `select:PushNotification,mcp__ccd_session_mgmt__archive_session,mcp__claude-code-remote__archive_session,mcp__claude-code-remote__get_session`. `PushNotification`: „Gotovo i spojeno: <zadatak> (PR #N)". Zatim `git fetch origin`, `git switch --detach origin/<bazna>` i `git branch -D <grana>`: rad je već u <bazna>, a worktree bez svojih commitova aplikacija pri arhiviranju preuzme kao čist folder za sljedeće sesije (squash ostavlja stari commit, pa bi worktree ostao zadržan kao nesnimljen rad). Zatim oslobodi bravu naredbom iz koraka 9 („Ne, ostavi otvorenu"), iz korijena worktreea, pa arhiviraj ovu sesiju (`archive_session`, vidi **Alati sesije**; razlog: "kraj-sesije auto: spojeno"). Folder ostaje na disku, čist, a aplikacija ga sama ponovo koristi ili briše; to nije greška.
 6. **Ne ide** (crveni testovi, konflikt u rebaseu, bazne grane nema na GitHubu, push, PR ili spajanje odbijeno, zadatak nije gotov, treba odluka korisnika): ne spajaj i ne arhiviraj, brava ostaje (čuva rad), `PushNotification` „Čeka tebe: <razlog u par riječi>", pa poruka šta je urađeno i šta treba, sa `➡️ Sljedeće:`.
-7. Koraci 6, 6a, 7a, 7b, 8 i 9 (push iz glavne sesije, red u projekti.md, lekcija za znanje, prijedlog provjera, nova sesija, zatvaranje) se u auto režimu ne izvode.
+7. Koraci 6, 6a, 7a, 7b, 8 i 9 (push iz glavne sesije, red u projekti.md, lekcija za znanje, prijedlog komande, nova sesija, zatvaranje) se u auto režimu ne izvode.
 
 Za važnu izmjenu obračuna, migracije ili pristupa prije završetka primijeni `/pregled-izmjene`. Ne predstavljaj samopregled kao nezavisnu recenziju.
 

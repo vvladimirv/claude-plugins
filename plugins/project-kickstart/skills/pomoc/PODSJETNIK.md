@@ -39,6 +39,44 @@ Većinu vremena pričaš normalno. Na kraju odgovora Claude napiše `➡️ Slje
 | Nov zadatak koji ćeš voditi u drugoj sesiji | `/grane nova <zadatak>` | nova grana i sesija (kartica sa modelom) | ti, kroz `/kraj-sesije` u toj sesiji |
 
 ## Tok rada
+### Kad se desi X → komanda
+Jedna situacija, jedna komanda. Ne moraš ih pamtiti: napiši šta se desilo, a `/kraj-sesije` na kraju ponudi jednu kad neka situacija odgovara.
+
+| Kad se desi | Kucaš |
+|---|---|
+| Imaš ideju i ne znaš ima li kupaca | `/trziste <ideja>` |
+| Znaš tržište, a ne znaš da li se isplati (ili mijenjaš cijenu) | `/isplativost` |
+| Počinješ nov projekat, ili postojeći nema temelj | `/kickstart` (`--postojeci`, `--lagano`) |
+| Sjedneš da radiš, a ne znaš na kojem projektu | `/gdje-smo` |
+| Hoćeš novu mogućnost u aplikaciji | `/nova-funkcija <ime>` |
+| Pravilo ima rubne slučajeve (obračun, ko šta smije) | `/poslovna-pravila` |
+| Mijenjaš izgled ekrana | `/ui-izmjena <šta>` |
+| Izgled ti se ne sviđa, a ne znaš kakav hoćeš | `/mockup-izgleda` |
+| Mijenjani su ekrani i hoćeš vidjeti šta ne valja | `/provjera-izgleda` |
+| Dirani su obračuni, novac, datumi ili rokovi | `/dubinska-provjera` |
+| U igri su mijenjane brojke (cijene, ciljevi, protivnici) | `/balans` |
+| Projekat ima obavezne provjere i treba dokaz da prolaze | `/provjera` |
+| Prije prihvatanja važne izmjene (obračun, migracija, pristup) | `/pregled-izmjene` |
+| Dodaje se biblioteka ili se donosi tehnička odluka | `/adr <odluka>` |
+| Isto pravilo se zaboravilo drugi put | `/pravilo-u-hook` |
+| Pitaš se koliko ste odmakli i kasnite li | `/napredak` |
+| `STATUS.md` ne odgovara stvarnosti ili je predug | `/stanje` |
+| Dokumenti su neuredni ili tvrde suprotno | `/docs-audit` |
+| Radilo je, a sada ne radi | `/vrati` |
+| Aplikacija treba da radi bez Claudea (računar, mreža, internet) | `/objavi` |
+| Milestone ili prva verzija su gotovi | `/izdanje` |
+| Usput iskrsne ideja za nešto drugo | `/ideja <opis>` |
+| Ta tema zaslužuje svoj projekat | `/novi-projekat <opis>` |
+| Mali zadatak sa strane koji Claude može sam | `/pomocna <zadatak>` |
+| Izgubio si se u granama ili treba nova | `/grane` |
+| Brava drži folder, a ta sesija je zatvorena | `/preuzmi-lock` |
+| Blokada ti trenutno smeta (tajne ostaju zaštićene) | `/pravila-pauza [minuta]` |
+| Hook javlja grešku, usporava ili je nov računar | `/zdravlje` |
+| Hoćeš panel sa dugmadima pored chata | `/radni-stol` |
+| Ne znaš koju komandu da kucaš | `/pomoc` |
+| Završavaš rad ili je razgovor velik | `/kraj-sesije` |
+
+### Šta ide samo, a šta radiš ti
 | Kad | Automatski | Ti radiš |
 |---|---|---|
 | **Nov projekat** | ✅ kapija: u novom folderu u `C:\dev\` kod je blokiran dok ne uradiš kickstart | napravi folder u `C:\dev\<ime>`, otvori ga, pokreni `/kickstart <tema>` i odgovori na intervju · mala lična aplikacija: **lagani start** (kickstart sam pita, ili `--lagano`): samo VIZIJA, STATUS, AGENTS i CLAUDE, bez plana sa rokovima; `/napredak` tu ne radi, a `/izdanje`, `/nova-funkcija` i `/ui-izmjena` rade smanjeno · kad poraste: `/kickstart --nadogradi` → prelazak na puni |
@@ -54,7 +92,7 @@ Većinu vremena pričaš normalno. Na kraju odgovora Claude napiše `➡️ Slje
 | **Grane** | ✅ nova grana sama zapamti iz koje je grane nastala · ✅ na startu sesije: grana, zadatak, šta čeka, preporuka modela i broj gotovih grana | `/grane`: sve grane sa stanjem (čeka pregled, stala, radi se, čeka granu, otvorena, stara, gotova) i jednom radnjom za svaku; brava ostala iza zatvorene sesije, sesije na gotovim granama i pogrešan model sesije · `/grane pocisti` (uz tvoje da) · `/grane nova <zadatak>` · `/grane ceka <X> <Y>` (X se spaja tek kad je Y gotova) |
 | **Paralelni rad** | ✅ brava: u istom folderu piše samo jedna sesija (oslobađa se na kraju sesije, a istekne i nakon 20 min bez pisanja; worktree ima svoju bravu) · ✅ glavna sesija samostalne zadatke daje **pomoćnim sesijama**: kartica (klikneš), pomoćna radi u svom worktreeu i na kraju sama `/kraj-sesije auto`: testovi, commit, PR i squash spajanje u granu na kojoj je glavna bila (ne uvijek `main`), obavještenje, arhiviranje. Uz crvene testove, konflikt ili potrebnu odluku ne spaja nego javi „Čeka tebe". STATUS.md piše samo glavna | druga sesija ide u **worktree** (`/pomocna` ili `/grane nova`) · `/preuzmi-lock` ako je prva sesija zatvorena |
 | **Nešto se pokvarilo** | — | `/vrati`: odbaci nesnimljene izmjene ili poništi zadnje commitove. Ništa se ne briše zauvijek, a `/vrati poništi` vraća nazad |
-| **Kraj rada** | ✅ podsjetnik kad ima ≥ 10 necommitovanih fajlova ili su stariji od 2 h · ✅ upozorenje kad razgovor pređe ~100k i ~150k tokena (svaka poruka je tada skuplja) · sesija vezana za PR se sama arhivira kad se PR spoji | `/kraj-sesije`: testovi, STATUS, commit, push, sam osvježi red projekta (kolonu Stanje) u `claude-licno/projekti.md`, najviše 3 **prijedloga provjera** po izmjenama (obračuni → `/dubinska-provjera`, ekrani → `/provjera-izgleda`, greške u logu → `/zdravlje`, dokumenti → `/docs-audit`, mobilno izdanje → `/mobile-check`; ništa se ne pokreće samo) (radna grana uz zelene testove sama, glavna grana po pravilu projekta; pomoćna sesija: `/kraj-sesije auto` sama spoji i zatvori se), jedno pitanje za opštu lekciju u `claude-licno/znanje/` (zapis samo uz tvoje da), pa ponudi **novu sesiju sa prvom stavkom iz „Sljedeće"** (u desktop aplikaciji kartica, jedan klik je otvara, a ova se arhivira; u terminalu gotov prompt za kopiranje; u cloud sesiji, npr. sa telefona, arhiviranje radi, a model druge sesije se ne može postaviti, pa ga biraš u njenom meniju); na „Ne" ponudi **zatvaranje sesije** kad je sve commitovano; ako je ostaviš otvorenu, `/kraj-sesije` oslobodi bravu (kad milestone završi: `Status` → `gotovo YYYY-MM-DD` u BLUEPRINT.md) · jednom po repou: uključi *Automatically delete head branches* (GitHub → Settings → General → Pull Requests), pa GitHub briše granu čim se PR spoji |
+| **Kraj rada** | ✅ podsjetnik kad ima ≥ 10 necommitovanih fajlova ili su stariji od 2 h · ✅ upozorenje kad razgovor pređe ~100k i ~150k tokena (svaka poruka je tada skuplja) · sesija vezana za PR se sama arhivira kad se PR spoji | `/kraj-sesije`: testovi, STATUS, commit, push, sam osvježi red projekta (kolonu Stanje) u `claude-licno/projekti.md`, **najviše jedan prijedlog komande** kad situacija odgovara (npr. obračuni → `/dubinska-provjera`, ekrani → `/provjera-izgleda`, gotov milestone → `/izdanje`; ništa se ne pokreće samo) (radna grana uz zelene testove sama, glavna grana po pravilu projekta; pomoćna sesija: `/kraj-sesije auto` sama spoji i zatvori se), jedno pitanje za opštu lekciju u `claude-licno/znanje/` (zapis samo uz tvoje da), pa ponudi **novu sesiju sa prvom stavkom iz „Sljedeće"** (u desktop aplikaciji kartica, jedan klik je otvara, a ova se arhivira; u terminalu gotov prompt za kopiranje; u cloud sesiji, npr. sa telefona, arhiviranje radi, a model druge sesije se ne može postaviti, pa ga biraš u njenom meniju); na „Ne" ponudi **zatvaranje sesije** kad je sve commitovano; ako je ostaviš otvorenu, `/kraj-sesije` oslobodi bravu (kad milestone završi: `Status` → `gotovo YYYY-MM-DD` u BLUEPRINT.md) · jednom po repou: uključi *Automatically delete head branches* (GitHub → Settings → General → Pull Requests), pa GitHub briše granu čim se PR spoji |
 | **Napredak** | ✅ na startu sesije linija: milestone, % funkcija, kašnjenje, prognoza MVP-a | `/napredak` (terminal) · `/napredak html` (vizuelni pregled) · kad se kasni: smanji obim (`odloženo (v2)`), novi rok ili nastavi |
 | **Hoću da AI testeri probaju aplikaciju** (Universal AI User Lab) | — (ne pokreće se samo; Claude ga ponudi) | **kada:** web aplikacija radi i hoćeš vidjeti gdje bi korisnik zapeo (UX, izgled, pristupačnost); igre i mobilne aplikacije za sada ne · **kako:** u chatu tog projekta napiši `testiraj ovu aplikaciju Labom`; Claude pročita `C:\dev\Universal-AI-User-Lab\plugin\skills\kampanja\SKILL.md` preko te putanje i prati ga (komande `uv run uail` pokreće iz foldera Laba, a `<plugin>` je `C:\dev\Universal-AI-User-Lab\plugin`). Plugin Laba nije u `moji-pluginsi` i instalacija ne treba · za projekat koji Lab još nije testirao prvo treba `project.yaml` (opis projekta za Lab), koji ti odobriš · **trošak:** prije pokretanja Claude kaže procjenu (oko 1–2 $ po kampanji; više persona košta više) i čeka tvoje „da“ · Lab ne preuzima `/balans`, `/dubinska-provjera` ni `/trziste` |
 | **Aplikacija za korištenje** | — | `/objavi`: samo na ovom računaru (`Pokreni.cmd`, dvoklik), na kućnoj mreži (i telefon u kući) ili na internetu (hosting, instalacija na telefon). Kickstart zapisuje izbor u VIZIJA.md → `Gdje se koristi` |
@@ -106,4 +144,4 @@ Preporuku za sljedeći zadatak daju kartica nove sesije (`/kraj-sesije`, `/grane
 - `/provjera`: `.agent-checks.json` definiše obavezne komande; stage namjeravanih fajlova → runner → commit. Novi sadržaj ili Git indeks poništava raniji dokaz. Runner provjerava izlazni status, a projektna skripta mora odbiti nula testova i preskočene obavezne grupe.
 - `/poslovna-pravila`: potvrđeni ulazi i očekivani rezultati prije promjene važnog ponašanja.
 - `/pregled-izmjene`: read-only pregled posljedica diffa i dokaza testiranja. Recenzija nije zamjena za testove.
-- `/arhitekta` i `/ux-recenzent`: skillovi i agenti; ciljni uređaji dolaze iz projekta.
+- `arhitekta` i `ux-recenzent`: agenti; ciljni uređaji dolaze iz projekta.
