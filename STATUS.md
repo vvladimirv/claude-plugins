@@ -1,7 +1,7 @@
 # STATUS
 
-**Ažurirano:** 2026-11-29 · Faza 3: usklađivanje pluginova i lični sloj (`claude-licno`)
-**Zadnja sesija:** f811f2f5-11b1-415f-ad30-0f59a33b542c · DESKTOP-T8J0JEQ · claude-desktop · grana main · 2026-11-29
+**Ažurirano:** 2026-11-30 · Faza 3: usklađivanje pluginova i lični sloj (`claude-licno`)
+**Zadnja sesija:** f138e5b9-325d-4c8f-8f8d-5d165897ca55 · DESKTOP-T8J0JEQ · claude-desktop · grana main · 2026-11-30
 
 ## Radi
 - Šest pluginova: guard 0.13.3, kickstart 0.7.6, memory 0.10.3, quality 0.2.3, market 0.1.1, radni-stol 0.1.4; šabloni 0.5.3. Detalji: README i docs/UNIVERZALNI-PLUGINI.md.
@@ -15,7 +15,7 @@
 - Spor hook u `~/.claude/pravila.log` sada navodi i sporo pravilo.
 
 ## Sljedeće
-1. Analiza alata (`docs/provjere/analiza-alata-2026-11-29.md`): radi sesija „Nastavak ispravki“; Codex uklonjen 2026-11-30 (`/codex-worktree`, patch u guardu, skillovi `arhitekta` i `ux-recenzent`; agenti ostaju) i sync više ne prijavi vlastiti commit kroz `cd /c/...` kao tuđi; čeka izričito „da“: obrisati 37 starih grana (`/grane pocisti`)
+1. Analiza alata (`docs/provjere/analiza-alata-2026-11-29.md`): Codex uklonjen i sync popravljen (PR #46, 2026-11-30); čeka izričito „da“ vlasnika: obrisati 37 starih grana (`/grane pocisti`, lista prvo)
 2. Neiskorištene komande ne brisati: dodati „kad se desi X → komanda“ u PODSJETNIK i prijedlog u `/kraj-sesije`
 3. Krojna lista: lokalni klon na svjež `master` (stare kopije skillova 0.4.x); radi se u tom projektu
 4. Prva stvarna proba `/dubinska-provjera` i `/provjera-izgleda` na `Sole-KP`; `/trziste` i `/isplativost` na stvarnoj ideji
