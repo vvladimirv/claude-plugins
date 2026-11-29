@@ -119,6 +119,24 @@ test('vlastiti commit se ne prijavljuje kao tuđi', () => {
   assert.strictEqual(write(root, 'S1'), null);
 });
 
+test('vlastiti commit ne traži novo brojanje (git), a tuđi push poslije toga se i dalje vidi', () => {
+  const { a, b } = withRemote();
+  const { loadState } = require('../lib/common');
+  run({ hook_event_name: 'SessionStart', cwd: a, session_id: 'S9' });
+  assert.strictEqual(write(a, 'S9'), null);
+  h.write(a, 'moje.txt', 'x');
+  git(a, 'add', 'moje.txt');
+  git(a, 'commit', '-qm', 'feat: moje');
+  post(a, 'S9', 'git commit -m "feat: moje"');
+  const s = loadState('sync', 'S9')[a];
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: a, encoding: 'utf8' }).trim();
+  assert.ok(s.countKey.startsWith(head + '..'), 'ključ brojanja prati novi HEAD, pa nema git poziva');
+  assert.strictEqual(write(a, 'S9'), null);
+  pushFromOther(b);
+  git(a, 'fetch', '-q');
+  assert.strictEqual(h.decision(write(a, 'S9')), 'deny', 'GitHub se pomjerio: broji se ponovo');
+});
+
 test('commandDir: cd, Set-Location i git -C', () => {
   const win = process.platform === 'win32';
   assert.strictEqual(commandDir('cd /c/dev/budzet && git commit -m x'), win ? 'c:/dev/budzet' : '/c/dev/budzet');

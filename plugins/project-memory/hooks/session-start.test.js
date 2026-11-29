@@ -76,6 +76,18 @@ test('„Radi“ sa previše linija: linije „Sljedeće“ ostaju, „Radi“ g
   assert.match(out, /skraćeno/);
 });
 
+test('predugo „Sljedeće“ (duge stavke, kao lazni-trag): stavke se skrate, ukupno ostaje u granici', () => {
+  const sljedece = Array.from({ length: 6 }, (_, i) => `- **Stavka ${i}:** ${'dug opis nalaza '.repeat(60)}`).join('\n');
+  const status = '# STATUS\n\n## Radi\n- X\n\n## Sljedeće\n' + sljedece + '\n\n## Blokeri / otvorena pitanja\n- bloker';
+  assert.ok(status.length > 5000);
+  const out = trimStatus(status);
+  assert.ok(out.length <= 3000 + 100, `ukupno ${out.length} znakova`);
+  assert.match(out, /- \*\*Stavka 0:\*\* dug opis/);
+  assert.match(out, /- \*\*Stavka 5:\*\* dug opis/, 'sve stavke ostaju, samo kraće');
+  assert.match(out, /dalje u STATUS\.md/);
+  assert.match(out, /## Blokeri \/ otvorena pitanja\n- bloker/);
+});
+
 test('kratak STATUS sa sekcijama: ništa se ne mijenja', () => {
   const status = '# STATUS\n\n**Ažurirano:** 2026-11-04\n\n## Radi\n- X\n\n## Sljedeće\n1. Y\n\n## Blokeri / otvorena pitanja\n- nema';
   assert.strictEqual(trimStatus(status), status);

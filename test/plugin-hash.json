@@ -1,7 +1,7 @@
 {
   "project-guard": {
-    "verzija": "0.13.0",
-    "hash": "d0cf6cef22d370ac"
+    "verzija": "0.13.1",
+    "hash": "29f76971ebdf02e0"
   },
   "project-kickstart": {
     "verzija": "0.7.5",
@@ -12,8 +12,8 @@
     "hash": "857f85c0c1d714a2"
   },
   "project-memory": {
-    "verzija": "0.10.1",
-    "hash": "e1788217db523004"
+    "verzija": "0.10.2",
+    "hash": "93c68fa2b3bf093a"
   },
   "project-quality": {
     "verzija": "0.2.3",
