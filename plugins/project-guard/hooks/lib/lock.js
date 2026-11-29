@@ -8,7 +8,7 @@ const { readJson, isGitRepo, git } = require('./common');
 const LOCK = '.agent-lock.json';
 const STALE_MS = 20 * 60 * 1000;
 
-// Komande koje ne diraju fajlove projekta. Worktree, grana i njena bazna grana (/codex-worktree) su samo git zapisi,
+// Komande koje ne diraju fajlove projekta. Worktree, grana i njena bazna grana (/pomocna, /grane) su samo git zapisi,
 // gh komande ovdje samo čitaju GitHub, a `/grane` pregled i spisak za čišćenje samo čitaju git.
 // `/zdravlje` (zdravlje-cli.js) samo čita stanje računara i projekta, sa `--root` ili bez njega.
 const READONLY = /^(git\s+(status|log|diff|show|branch|remote|rev-parse|rev-list|ls-files|ls-tree|ls-remote|blame|fetch|worktree|for-each-ref|merge-base|cat-file|describe|reflog|shortlog|name-rev|check-ignore|grep|count-objects|cherry|range-diff|version|help|stash\s+(list|show)|tag\s+(-l|--list|-n)|config\s+(--get|--list|-l|["']?branch\.\S+\.base))\b|git(\s+tag)?\s*$|gh\s+(auth\s+status|(pr|issue|run|release|repo|workflow)\s+(list|view|status|checks|diff))|ls|dir|cat|type|head|tail|less|more|grep|rg|find|pwd|cd|echo|printf|wc|which|where|sort|uniq|cut|tr|date|diff|cmp|comm|stat|file|tree|du|df|basename|dirname|realpath|readlink|nl|column|jq|read|true|false|sed\s+-n\b(?!.*\s-i)|node\s+(--version|--test)|node\s+"?[^"\s]*grane-cli\.js"?\s+(pregled|pocisti\s+--spisak)|node\s+"?[^"\s]*zdravlje-cli\.js\b|npm\s+(test|run\s+test|ls|--version)|pytest|python3?\s+-m\s+pytest|py\s+-m\s+pytest|\.?[\\/]?scripts[\\/]test\S*|node\s+scripts[\\/]test\S*|claude\s+plugin\s+(list|validate|details)|Get-\w+|Test-(Path|Json|Connection)|Select-(String|Object|Xml)|Measure-\w+|Compare-Object|Resolve-Path|Split-Path|Join-Path|ConvertFrom-\w+|ConvertTo-(Json|Csv|Html|Xml)|Write-(Output|Host|Verbose)|ForEach-Object|Where-Object|Sort-Object|Group-Object|Format-\w+|Out-(String|Host|Null))\b/i;
@@ -249,7 +249,7 @@ function check(input, root, now = Date.now()) {
   const own = prev && prev.session_id === sid;
   const nowIso = new Date(now).toISOString();
   fs.writeFileSync(lockPath(root), JSON.stringify({
-    agent: input._runtime || 'claude', session_id: sid, since: own ? prev.since : nowIso, heartbeat: nowIso,
+    agent: 'claude', session_id: sid, since: own ? prev.since : nowIso, heartbeat: nowIso,
   }, null, 2));
   if (!own) ensureExcluded(root);
   return null;

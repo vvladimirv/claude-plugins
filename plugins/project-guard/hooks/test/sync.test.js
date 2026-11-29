@@ -121,14 +121,14 @@ test('vlastiti commit se ne prijavljuje kao tuđi', () => {
 
 test('vlastiti commit ne traži novo brojanje (git), a tuđi push poslije toga se i dalje vidi', () => {
   const { a, b } = withRemote();
-  const { loadState } = require('../lib/common');
+  const { loadState, norm } = require('../lib/common');
   run({ hook_event_name: 'SessionStart', cwd: a, session_id: 'S9' });
   assert.strictEqual(write(a, 'S9'), null);
   h.write(a, 'moje.txt', 'x');
   git(a, 'add', 'moje.txt');
   git(a, 'commit', '-qm', 'feat: moje');
   post(a, 'S9', 'git commit -m "feat: moje"');
-  const s = loadState('sync', 'S9')[a];
+  const s = loadState('sync', 'S9')[norm(a)];
   const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: a, encoding: 'utf8' }).trim();
   assert.ok(s.countKey.startsWith(head + '..'), 'ključ brojanja prati novi HEAD, pa nema git poziva');
   assert.strictEqual(write(a, 'S9'), null);
@@ -139,10 +139,25 @@ test('vlastiti commit ne traži novo brojanje (git), a tuđi push poslije toga s
 
 test('commandDir: cd, Set-Location i git -C', () => {
   const win = process.platform === 'win32';
-  assert.strictEqual(commandDir('cd /c/dev/budzet && git commit -m x'), win ? 'c:/dev/budzet' : '/c/dev/budzet');
+  assert.strictEqual(commandDir('cd /c/dev/budzet && git commit -m x'), win ? 'C:/dev/budzet' : '/c/dev/budzet');
   assert.strictEqual(commandDir('git -C "C:/dev/x y" status'), 'C:/dev/x y');
   assert.strictEqual(commandDir('Set-Location C:\\dev\\z; git add .'), 'C:\\dev\\z');
   assert.strictEqual(commandDir('npm test'), null);
+});
+
+test('vlastiti commit kroz `cd /c/... && git commit` iz sesije otvorene drugdje se ne prijavljuje kao tuđi', { skip: process.platform !== 'win32' }, () => {
+  // Git Bash daje `/c/tmp/x`, a Edit `C:\tmp\x`: isti folder pod dva imena ne smije imati dva zapamćena HEAD-a.
+  const session = h.project({ outside: true });
+  const root = h.project({ commit: true, marker: true });
+  const msys = '/' + root[0].toLowerCase() + root.slice(2).replace(/\\/g, '/');
+  assert.strictEqual(write(root, 'S7'), null);
+  const command = `cd ${msys} && git add moje.txt && git commit -q -m "feat: moje"`;
+  assert.strictEqual(run(h.pre(session, 'Bash', { command }, 'S7')), null);
+  h.write(root, 'moje.txt', 'x');
+  git(root, 'add', 'moje.txt');
+  git(root, 'commit', '-qm', 'feat: moje');
+  run({ hook_event_name: 'PostToolUse', cwd: session, session_id: 'S7', tool_name: 'Bash', tool_input: { command } });
+  assert.strictEqual(write(root, 'S7'), null);
 });
 
 test('brava važi i za `cd <repo> && git commit` iz sesije otvorene drugdje', () => {

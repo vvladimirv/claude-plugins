@@ -14,7 +14,6 @@ const deps = require('./lib/deps');
 const godotExport = require('./lib/godot-export');
 const sync = require('./lib/sync');
 const branches = require('./lib/branches');
-const portable = require('./lib/portable');
 const checks = require('../scripts/checks');
 const selfupdate = require('./lib/selfupdate');
 const personal = require('./lib/personal');
@@ -131,40 +130,13 @@ const TIMED = new Set(['PreToolUse', 'PostToolUse', 'UserPromptSubmit']);
 function evaluate(input) {
   failures = [];
   slowParts = [];
-  input = { ...input, _runtime: input._runtime || (input.tool_name === 'apply_patch' || input.turn_id ? 'codex' : 'claude') };
   const event = input.hook_event_name;
   const handler = HANDLERS[event];
   if (!handler) return null;
   const started = Date.now();
   const sessionRoot = common.projectRoot(input);
   const toolEvent = event === 'PreToolUse' || event === 'PostToolUse';
-  let out;
-  if (toolEvent && input.tool_name === 'apply_patch') {
-    try {
-      const events = portable.patchEvents(input, sessionRoot, event === 'PostToolUse');
-      // Svi ciljevi se provjeravaju prije čitanja bilo kojeg sadržaja.
-      const secret = events.map(e => secrets.check(e, common.rootFor(e, sessionRoot))).find(Boolean);
-      if (secret) return event === 'PreToolUse' ? deny(secret) : { systemMessage: secret };
-      const notes = [];
-      for (const e of events) {
-        const adapted = portable.materialize(e);
-        const answer = handler(adapted, common.rootFor(adapted, sessionRoot));
-        if (answer?.hookSpecificOutput?.permissionDecision) {
-          if (answer.hookSpecificOutput.permissionDecision === 'ask') answer.hookSpecificOutput.permissionDecision = 'deny';
-          return answer;
-        }
-        if (answer?.hookSpecificOutput?.additionalContext) notes.push(answer.hookSpecificOutput.additionalContext);
-      }
-      out = context(event, [...new Set(notes)].join('\n'));
-    } catch (err) {
-      common.logError('portable', err);
-      return event === 'PreToolUse' ? deny('Patch nije provjeren: ' + err.message + ' Ispravite format prije ponovnog pokušaja.')
-        : { systemMessage: 'Provjera patch izmjene nije potpuna: ' + err.message };
-    }
-  } else out = handler(input, toolEvent ? common.rootFor(input, sessionRoot) : sessionRoot) || null;
-  if (input._runtime === 'codex' && out?.hookSpecificOutput?.permissionDecision === 'ask') {
-    out.hookSpecificOutput.permissionDecision = 'deny';
-  }
+  let out = handler(input, toolEvent ? common.rootFor(input, sessionRoot) : sessionRoot) || null;
   if (failures.length) {
     out ||= {};
     out.systemMessage = `Zaštite nisu potpuno izvršene: ${[...new Set(failures)].join(', ')}. Pogledajte pravila.log; nastavak nije potvrda uspješne provjere.`;

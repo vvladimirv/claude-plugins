@@ -15,7 +15,7 @@ Pravilo: `$ARGUMENTS` (ako je broj, uzmi to pravilo iz `AGENTS.md`).
    | Vrsta | Kad | Gdje |
    |---|---|---|
    | **Test ponašanja** | pravilo o tome šta aplikacija radi | test u folderu funkcije |
-   | **Pre-commit provjera** | važi za svakog (Claude, Codex, čovjek): format, zabranjeni fajlovi, veličina | `.githooks/pre-commit.mjs` |
+   | **Pre-commit provjera** | važi za svakog (Claude, čovjek): format, zabranjeni fajlovi, veličina | `.githooks/pre-commit.mjs` |
    | **Podešavanje projekta** | fajl koji agent ne smije dirati, drugačiji limit | `.claude/zasticeno.txt`, `.claude/granice.json`, `deny` u `.claude/settings.json` |
    | **Lint pravilo** | stil ili obrazac u kodu | konfiguracija lintera tog stacka |
    | **Hook u pluginu** | važi za sve projekte i tiče se ponašanja agenta | `C:\dev\claude-plugins` → project-guard (zaseban zadatak u tom repou) |

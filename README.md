@@ -25,7 +25,7 @@ node scripts/setup.js --apply
 
 Prva komanda samo prikazuje plan. Druga osvježava korisničku Claude instalaciju iz ovog lokalnog foldera
 kroz `claude` CLI (`--claude` se prihvata, ali više nije potreban). Nakon ažuriranja otvori novi chat.
-Codex dio (manifesti, hookovi, profili agenata) uklonjen je 2026-11-28; vraća se iz git historije ako zatreba.
+Codex dio uklonjen je 2026-11-28 (manifesti, hookovi, profili) i 2026-11-30 (`/codex-worktree`, patch u guardu, skillovi `arhitekta` i `ux-recenzent`); vraća se iz git historije ako zatreba.
 Projektne instalacije se ne brišu: postojeći pokazivači na isti izvor usklađuju se uz backup konfiguracije.
 Posebni projektni izvori i aktivne brave ostaju netaknuti. Povjerenje hookova se ne odobrava automatski.
 

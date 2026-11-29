@@ -2,6 +2,10 @@
 
 Nova verzija ide na vrh. Svaka stavka kaže koji fajl u projektu i šta tačno treba dodati. Nadogradnja nikad ne prepisuje sadržaj projekta: samo dodaje ono što fali.
 
+## 0.5.3
+- **.githooks/pre-commit.mjs**: identitet sesije više ne čita `CODEX_THREAD_ID` (Codex se ne koristi). Uskladiti samo ako projekat ima tu liniju; ostalo ne dirati.
+- **AGENTS.md**: u uputi na vrhu „(Claude, Codex)“ obrisati. Ako je projekat uputu prilagodio, ne diraj.
+
 ## 0.5.2
 - **docs/DIZAJN-SISTEM.md**, sekcija `## Principi`: princip „Mobitel prvo. Mora raditi na 360 px širine.“ zamijeniti principom o ciljnim uređajima (tekst iz šablona), sa uređajima i širinama iz `docs/VIZIJA.md` (`## Gdje se koristi`). Ako projekat stvarno cilja mobitel, upiši mobitel i 360 px. Ako je princip već prilagođen projektu, ne diraj ga.
 

@@ -26,7 +26,7 @@ const post = (root, command) => ({ hook_event_name: 'PostToolUse', cwd: root, se
 test('grane: komanda za novu granu se prepozna', () => {
   assert.deepStrictEqual(b.parseNewBranch('git switch -c feat/x'), { branch: 'feat/x', worktree: false, from: null });
   assert.deepStrictEqual(b.parseNewBranch('git checkout -b "fix/y" origin/main'), { branch: 'fix/y', worktree: false, from: 'main' });
-  assert.deepStrictEqual(b.parseNewBranch('git worktree add "../p-codex-z" -b "codex/z"'), { branch: 'codex/z', worktree: true, from: null });
+  assert.deepStrictEqual(b.parseNewBranch('git worktree add "../p-zadatak-z" -b "claude/z"'), { branch: 'claude/z', worktree: true, from: null });
   assert.deepStrictEqual(b.parseNewBranch('git -C ../p worktree add -b w ../p-w'), { branch: 'w', worktree: true, from: null });
   assert.strictEqual(b.parseNewBranch('git switch main'), null);
   assert.strictEqual(b.parseNewBranch('git checkout -- a.txt'), null);

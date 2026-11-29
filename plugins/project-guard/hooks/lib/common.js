@@ -84,7 +84,7 @@ function commandDir(cmd) {
   if (!m) return null;
   let p = m[1] || m[2] || m[3];
   const msys = p.match(/^\/([a-z])(\/.*)?$/i); // Git Bash: /c/dev/x → C:/dev/x
-  if (msys && IS_WIN) p = `${msys[1]}:${msys[2] || '/'}`;
+  if (msys && IS_WIN) p = `${msys[1].toUpperCase()}:${msys[2] || '/'}`;
   return p.replace(/^~(?=[\\/]|$)/, os.homedir());
 }
 

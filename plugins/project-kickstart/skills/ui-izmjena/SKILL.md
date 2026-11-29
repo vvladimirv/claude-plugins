@@ -26,7 +26,7 @@ Zahtjev: `$ARGUMENTS`
    - pokreni testove ponašanja za sve F-funkcije iz tabele (brzi testovi, vidi **Brzi testovi** ispod),
    - pokreni screenshot testove pogođenih ekrana. Promijenjene snimke pokaži korisniku, a nove referentne snimke (baseline) usvoji **tek uz njegov OK**,
    - svaka F-funkcija sa tih ekrana mora i dalje biti dostupna. Ako neka nestaje, to je odluka korisnika, i onda ide status `uklonjena` + ADR,
-   - pokreni agenta **`ux-recenzent`** (Claude: Agent tool; Codex: dostupni agent ux_recenzent i skill project-kickstart:ux-recenzent; ako nije dostupan, uradi i označi samopregled) nad izmjenom. Sve 🔴 stavke ispravi prije commita.
+   - pokreni agenta **`ux-recenzent`** (Agent tool; ako nije dostupan, uradi i označi samopregled) nad izmjenom. Sve 🔴 stavke ispravi prije commita.
 6. Ažuriraj `docs/EKRANI.md` ako se raspored promijenio, pa commit: `feat(ui): <šta>`.
 
 ## Brzi testovi

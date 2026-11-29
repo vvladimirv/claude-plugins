@@ -87,7 +87,7 @@ Predloži:
 5. **Granice**: limit fajla 300 linija (upozorenje) / 500 (obavezna podjela). Gdje žive tajne (`.env`, nikad u repou), a gdje stvarni podaci (izvan repoa, u repou samo `fixtures/`).
 6. Ako ima UI: **dizajn sistem** (jedan fajl tokena, katalog komponenti) i lista ekrana.
 
-Prije nego pokažeš prijedlog, pošalji ga agentu **`arhitekta`** (Claude: Agent tool; Codex: agent arhitekta i skill project-kickstart:arhitekta) zajedno sa sažetkom iz faza 1–2. Ispravi sve 🔴 stavke, a korisniku pokaži prijedlog i kratko šta je arhitekta promijenio. Ako agent nije dostupan, sam provjeri:
+Prije nego pokažeš prijedlog, pošalji ga agentu **`arhitekta`** (Agent tool) zajedno sa sažetkom iz faza 1–2. Ispravi sve 🔴 stavke, a korisniku pokaži prijedlog i kratko šta je arhitekta promijenio. Ako agent nije dostupan, sam provjeri:
 - Da li je išta složenije nego što MVP traži?
 - Da li svaka MVP funkcija ima svoje mjesto?
 - Da li postoji fajl za koji se već vidi da će postati monolit?
@@ -149,13 +149,13 @@ Pre-commit sa planom traži svjež dokaz: prvo stage namjeravanih fajlova, zatim
 Početni kostur bez testova još nema taj plan; ne predstavljaj ga kao testiranu aplikaciju.
 
 Pravila za sadržaj:
-- `AGENTS.md` ima zajednička pravila za sve agente (Claude, Codex). `CLAUDE.md` ga samo uvozi (`@AGENTS.md`) i dodaje ono što je specifično za Claude. Oba zajedno ispod 80 linija.
+- `AGENTS.md` ima zajednička pravila za sve agente. `CLAUDE.md` ga samo uvozi (`@AGENTS.md`) i dodaje ono što je specifično za Claude. Oba zajedno ispod 80 linija.
 - `STATUS.md` ima samo trenutno stanje, najviše 30 linija. Historija je u git logu.
 - Ništa ne dupliraj: ako je nešto u `docs/ARHITEKTURA.md`, drugi fajlovi samo linkuju na njega.
 
 Na kraju napravi `.claude/kickstart.json`:
 ```json
-{ "status": "gotovo", "datum": "<YYYY-MM-DD>", "verzija_sablona": "0.5.2", "rezim": "puno", "faza": "razvoj", "izdanja": [], "ui": <true|false>, "stack": "<kratko>" }
+{ "status": "gotovo", "datum": "<YYYY-MM-DD>", "verzija_sablona": "0.5.3", "rezim": "puno", "faza": "razvoj", "izdanja": [], "ui": <true|false>, "stack": "<kratko>" }
 ```
 
 ## Faza 6: git start

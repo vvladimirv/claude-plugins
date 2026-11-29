@@ -7,7 +7,6 @@ const path = require('path');
 
 const PLUGINS = path.join(__dirname, '..', 'plugins');
 const SKILLS = [
-  'project-guard/skills/codex-worktree/SKILL.md',
   'project-memory/skills/kraj-sesije/SKILL.md',
   'project-kickstart/skills/ui-izmjena/SKILL.md',
   'project-memory/skills/vrati/SKILL.md',
@@ -23,7 +22,7 @@ function section(text, title) {
   return part ? part.slice(title.length).trim() : null;
 }
 
-test('brzi testovi: ista uputa u codex-worktree, kraj-sesije, ui-izmjena, vrati i objavi, i koristi se', () => {
+test('brzi testovi: ista uputa u kraj-sesije, ui-izmjena, vrati i objavi, i koristi se', () => {
   const texts = SKILLS.map(read);
   const first = section(texts[0], 'Brzi testovi');
   assert.ok(first, `${SKILLS[0]}: nema sekcije "## Brzi testovi"`);

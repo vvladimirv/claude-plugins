@@ -81,7 +81,7 @@ function report({ root, now = Date.now() } = {}) {
   (node[0] >= 18 ? ok : warn).push(`Node ${process.version}${node[0] >= 18 ? '' : ' (treba 18 ili noviji)'}`);
   const gitV = tool('git', ['--version']);
   (gitV ? ok : warn).push(gitV || 'git nije instaliran (hookovi i commitovi ga trebaju)');
-  if (!tool('gh', ['--version'])) warn.push('GitHub CLI (`gh`) nije instaliran: PR-ovi i `/codex-worktree spoji` rade lokalno');
+  if (!tool('gh', ['--version'])) warn.push('GitHub CLI (`gh`) nije instaliran: PR-ovi i `/grane` rade samo lokalno');
 
   // autoUpdate je u settings.json (ručno, po README-u) ili u plugins/known_marketplaces.json (uključen iz aplikacije).
   const settings = readJson(path.join(CLAUDE_HOME, 'settings.json'), {});
