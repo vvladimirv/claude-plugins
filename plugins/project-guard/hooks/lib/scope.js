@@ -1,10 +1,12 @@
 // Čuvar obima: jedan projekat = jedna tema. Procjenu "je li u obimu" radi Claude;
 // hook samo drži obim u kontekstu i mehanički hvata nove foldere koji nisu u planu.
-// Projekat sa `.claude/bez-kickstarta` ima svoj sistem dokumenata, pa tamo čuvar ne radi ništa.
+// Bez Obima u docs/VIZIJA.md (i u projektu sa `.claude/bez-kickstarta`, koji ima svoj sistem dokumenata) važi
+// blaža verzija: jedna linija na startu sesije, bez pitanja sa 4 izbora i bez provjere novih foldera.
 
 const fs = require('fs');
 const path = require('path');
-const { relToRoot, noKickstart } = require('./common');
+const { relToRoot, noKickstart, isGitRepo } = require('./common');
+const { outsideProject } = require('./session');
 
 // Bosanski su korijeni glagola (dodaj, dodajte…); engleske riječi moraju biti cijele ("add" nije "address").
 const CHANGE = /(^|[\s,.;:!?"'(])(dodaj|napravi|kreiraj|ubaci|implementiraj|izmijeni|promijeni|prepravi|obriš|izbriš|ukloni|popravi|refaktor|preimenuj|instaliraj|integriš|poveži|napiši|sredi(?!n)|(add|create|implement|build|make|write|change|remove|delete|fix|refactor|install|integrate)(?:s|es|d|ed|ing)?(?![a-z]))/i;
@@ -50,11 +52,21 @@ function frozen(root) {
 const FREEZE = (v) => `Projekat je izdat (${v}) i obim je zamrznut. Popravke bugova su slobodne. Nova funkcija ide u plan nove verzije `
   + '(`/izdanje` → planiraj sljedeću verziju) ili u `/ideja`. Ne dodaji je usput.';
 
+// Projekat bez Obima u docs/VIZIJA.md (bez kickstarta ili stariji): blaži čuvar obima, jednom na startu.
+const LIGHT_SCOPE = '## Čuvar obima (bez docs/VIZIJA.md)\n'
+  + 'Projekat nema zapisan Obim. Temu projekta uzmi iz STATUS.md, README.md ili AGENTS.md. Zahtjev koji mijenja fajlove, a nije ta tema: '
+  + 'reci to jednom rečenicom i ponudi `/ideja` ili `/novi-projekat`; ne blokiraj.';
+
+function lightScopeMessage(root) {
+  if (outsideProject(root)) return null;
+  return isGitRepo(root) || fs.existsSync(path.join(root, 'STATUS.md')) ? LIGHT_SCOPE : null;
+}
+
 function sessionMessage(root) {
   const v = frozen(root);
   if (v) return '## Čuvar obima: održavanje\n' + FREEZE(v);
   const s = readScope(root);
-  if (!s) return null;
+  if (!s) return lightScopeMessage(root);
   return '## Čuvar obima (docs/VIZIJA.md)\n'
     + `Obim: ${s.obim.join('; ')}\n`
     + (s.van.length ? `Van obima: ${s.van.join('; ')}\n` : '')
@@ -95,4 +107,4 @@ function newFolderCheck(input, root) {
   return null;
 }
 
-module.exports = { readScope, sessionMessage, promptCheck, newFolderCheck, section };
+module.exports = { CHANGE, readScope, sessionMessage, promptCheck, newFolderCheck, section };

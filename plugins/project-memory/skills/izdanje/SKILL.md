@@ -19,6 +19,12 @@ Verzija: `$ARGUMENTS` (ako je prazno: `v1.0` za prvo izdanje, inače sljedeća m
    - Ako MVP nije gotov: pokaži šta fali. Ponudi da se nedovršene funkcije prebace u `odloženo (v2)` (uz ADR), ili stani.
    - Pokreni brze testove (`scripts/test`) i pune testove (npr. `npm run test:all`, ako postoje). Crveno znači stop.
    - `git status` mora biti čist.
+   - **Provjere prije izdanja** (ne pokreći ih sam: pokaži spisak, pa pitaj AskUserQuestion „Koje pokrećemo prije izdanja?“; „preskoči“ je dozvoljeno, a preskočene upiši u CHANGELOG pod *Ostalo* kao „nije provjereno: …“). Na spisak ide samo ono što za projekat važi, jedna rečenica po stavci:
+     - obračuni, novac, porezi ili datumi u kodu → `/dubinska-provjera` (zadnji izvještaj u `docs/provjere/` stariji od zadnje izmjene tog koda znači ponovo);
+     - aplikacija ima ekrane → `/provjera-izgleda` (isto pravilo za starost izvještaja);
+     - mobilni projekat (Android/iOS, Flutter, Godot izvoz za telefon) → `/mobile-check`;
+     - igra sa bot alatom ili zapisima testera → `/balans`;
+     - mnogo dokumenata ili si vidio kontradikcije → `/docs-audit`.
    - Ako `README.md` nema sekciju `## Kako se koristi`, aplikacija još nije objavljena tamo gdje se koristi. Predloži prvo `/objavi`, ali ne blokiraj.
 2. **CHANGELOG.md** u korijenu (napravi ako ne postoji). Nova sekcija na vrhu: `## <verzija> (YYYY-MM-DD)`, sa stavkama iz `git log <zadnji tag>..HEAD`, grupisanim u *Novo* (feat), *Popravke* (fix) i *Ostalo*, na bosanskom i kratko. Uvijek navedi F-funkcije.
 3. **Dokumenti:**
