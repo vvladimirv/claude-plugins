@@ -54,7 +54,6 @@ Opis trenutne grane, najčešće prvi korak nove sesije: `node "<grane>" upisi <
 Desktop aplikacija: `mcp__ccd_session_mgmt__*` (lista, detalji, model, effort, arhiviranje sa `session_id`). Cloud sesija (npr. sa telefona; `CLAUDE_CODE_REMOTE=true`): `mcp__claude-code-remote__list_sessions`, `get_session` i `archive_session`, bez alata za model. Koristi ono što ToolSearch nađe; arhiviranje ide uvijek sa `session_id` te sesije.
 
 ## Preporuka modela
-U Codexu zadrži korisnikov izabrani model; preporuči samo potreban nivo razmišljanja iz dostupnih postavki. Nazivi ispod važe za Claude Code.
 
 - **Opus, effort visok:** arhitektura, refaktor, istraživanje, analiza, plan, odluka, migracija, sigurnost, težak bug.
 - **Haiku, effort nizak:** STATUS, dokumentacija, pravopis, dijakritika, tekst, README, CHANGELOG, čišćenje.

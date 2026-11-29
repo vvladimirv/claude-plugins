@@ -1,6 +1,6 @@
 # {{IME_PROJEKTA}}: pravila za agente
 
-<!-- UPUTA: Zajednička pravila za sve agente (Claude, Codex). Samo pravila, bez dnevnika i bez stanja. Najviše ~60 linija. -->
+<!-- UPUTA: Zajednička pravila za sve agente. Samo pravila, bez dnevnika i bez stanja. Najviše ~60 linija. -->
 
 {{JEDNA_RECENICA_STA_PROJEKAT_RADI}}
 
@@ -29,7 +29,7 @@
 7. **Podaci**: stvarni podaci i tajne nikad u repo. `.env` i `data/` su van gita, a u repou su samo izmišljeni primjeri u `fixtures/`.
 8. **Zavisnosti**: nova biblioteka traži kratak ADR u `docs/adr/` (zašto, koje su alternative).
 9. **Dokumenti**: jedna tema = jedan fajl. Ne pravi nove .md fajlove u korijenu. Završen plan ide u `docs/arhiva/`.
-10. **Paralelni rad**: jedan agent = jedan worktree = jedna grana. Ako u korijenu postoji `.agent-lock.json` sa `heartbeat` mlađim od 20 minuta, a nije tvoj, ne mijenjaj fajlove u ovom folderu. Radi u svom worktreeu (Codex: `../<projekat>-codex-<zadatak>`, grana `codex/<zadatak>`). Pre-commit odbija commit iz tuđe sesije.
+10. **Paralelni rad**: jedan agent = jedan worktree = jedna grana. Ako u korijenu postoji `.agent-lock.json` sa `heartbeat` mlađim od 20 minuta, a nije tvoj, ne mijenjaj fajlove u ovom folderu. Radi u svom worktreeu. Pre-commit odbija commit iz tuđe sesije.
 11. **Isti problem drugdje**: kad popraviš grešku ili nespretan prikaz, pretraži projekat za isti obrazac (isti upit, ista vrsta liste, isti parametar). Mjesta sa istim uzrokom popravi u istom koraku, svako sa svojim testom. Mjesta koja samo liče navedi korisniku da odluči. U odgovoru reci šta je pretraženo i šta je nađeno, i kad nije nađeno ništa.
 <!-- UPUTA: ako ima UI, dodaj:
 12. **UI**: boje, razmaci i fontovi samo iz fajla tokena. Ekrani se slažu od komponenti iz kataloga. UI izmjena prvo navede pogođene ekrane iz `docs/EKRANI.md`. -->

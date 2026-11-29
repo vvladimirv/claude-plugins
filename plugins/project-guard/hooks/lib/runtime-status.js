@@ -3,7 +3,7 @@ const path = require('node:path');
 const common = require('./common');
 const version = require('../../.claude-plugin/plugin.json').version;
 function record(input, output) {
-  const runtime = input._runtime || (input.tool_name === 'apply_patch' || input.turn_id ? 'codex' : 'claude');
+  const runtime = 'claude';
   const dir = path.join(common.CLAUDE_HOME, 'runtime-status');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, runtime + '.json'), JSON.stringify({ runtime, version,

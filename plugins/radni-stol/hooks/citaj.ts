@@ -76,7 +76,7 @@ export type Okolina = {
 // Komande koje u projektu sa `.claude/bez-kickstarta` staju (PODSJETNIK, „Gdje je šta“).
 export const STAJU_BEZ_KICKSTARTA = ['kickstart', 'nova-funkcija', 'ui-izmjena', 'adr', 'docs-audit', 'napredak', 'objavi', 'izdanje']
 // Rijetke i servisne: ostaju samo u /pomoc.
-const SAMO_U_POMOCI = ['radni-stol', 'pravila-pauza', 'preuzmi-lock', 'codex-worktree', 'pravilo-u-hook', 'kickstart']
+const SAMO_U_POMOCI = ['radni-stol', 'pravila-pauza', 'preuzmi-lock', 'pravilo-u-hook', 'kickstart']
 
 type Glavno = Dugme & { opis: string; komanda: string; uslov?: (o: Okolina) => boolean }
 

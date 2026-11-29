@@ -12,7 +12,7 @@ let n = 0;
 
 function env(extra = {}) {
   const e = { ...process.env, ...extra };
-  for (const k of ['CLAUDECODE', 'CLAUDE_CODE_SESSION_ID', 'CODEX_THREAD_ID', 'CC_AGENT_SESSION_ID']) if (!(k in extra)) delete e[k];
+  for (const k of ['CLAUDECODE', 'CLAUDE_CODE_SESSION_ID', 'CC_AGENT_SESSION_ID']) if (!(k in extra)) delete e[k];
   return e;
 }
 
@@ -75,11 +75,11 @@ test('brava: tuđa svježa brava odbija, vlastita i zastarjela ne', () => {
   assert.match(commit(r, { 'a.js': '2' }, { CLAUDECODE: '1', CLAUDE_CODE_SESSION_ID: 'S2' }).err, /Brava/);
   assert.ok(commit(r, { 'a.js': '3' }, { CLAUDECODE: '1', CLAUDE_CODE_SESSION_ID: 'S1' }).ok);
 
-  fs.writeFileSync(path.join(r, '.agent-lock.json'), lock('C1', now, 'codex'));
+  fs.writeFileSync(path.join(r, '.agent-lock.json'), lock('C1', now));
   assert.match(commit(r, { 'a.js': '4' }, { CLAUDECODE: '1', CLAUDE_CODE_SESSION_ID: 'S1' }).err, /Brava/);
   assert.match(commit(r, { 'a.js': '5' }).err, /Brava/);
-  assert.match(commit(r, { 'a.js': '5' }, { CODEX_THREAD_ID: 'C2' }).err, /Brava/);
-  assert.ok(commit(r, { 'a.js': '5' }, { CODEX_THREAD_ID: 'C1' }).ok);
+  assert.match(commit(r, { 'a.js': '5' }, { CC_AGENT_SESSION_ID: 'C2' }).err, /Brava/);
+  assert.ok(commit(r, { 'a.js': '5' }, { CC_AGENT_SESSION_ID: 'C1' }).ok);
 
   fs.writeFileSync(path.join(r, '.agent-lock.json'), lock('S1', old));
   assert.ok(commit(r, { 'a.js': '6' }).ok);

@@ -1,26 +1,26 @@
 {
   "project-guard": {
-    "verzija": "0.13.2",
-    "hash": "7dd318e4ab68b299"
+    "verzija": "0.13.3",
+    "hash": "eb2899d732295785"
   },
   "project-kickstart": {
-    "verzija": "0.7.5",
-    "hash": "f50397a5714e1539"
+    "verzija": "0.7.6",
+    "hash": "69b75e409e6d56d6"
   },
   "project-market": {
     "verzija": "0.1.1",
     "hash": "857f85c0c1d714a2"
   },
   "project-memory": {
-    "verzija": "0.10.2",
-    "hash": "93c68fa2b3bf093a"
+    "verzija": "0.10.3",
+    "hash": "c23a0dceb2fd3b67"
   },
   "project-quality": {
     "verzija": "0.2.3",
     "hash": "80559adb093f2eb8"
   },
   "radni-stol": {
-    "verzija": "0.1.3",
-    "hash": "e384bd87a99b578e"
+    "verzija": "0.1.4",
+    "hash": "f0fbc8a5ab6883d1"
   }
 }

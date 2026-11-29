@@ -9,8 +9,8 @@ const { isReadonlyCommand, LOCK } = require('../lib/lock');
 test('komande: čitanje prolazi, pisanje ne', () => {
   for (const c of ['git status', 'git log --oneline -5 && git diff', 'ls -la | grep x', 'cat a.txt 2>&1', 'npm test',
     'node scripts/test.mjs', 'git worktree add ../p-x -b x', 'Get-ChildItem src', 'rg foo > /dev/null',
-    'git config "branch.codex/x.base" "15"', 'git config --get branch.codex/x.base',
-    'git -C "../p-codex-x" status --short', 'gh pr list --state all --json number', 'gh pr view codex/x --json state,url',
+    'git config "branch.claude/x.base" "15"', 'git config --get branch.claude/x.base',
+    'git -C "../p-zadatak-x" status --short', 'gh pr list --state all --json number', 'gh pr view claude/x --json state,url',
     'gh auth status', 'sed -n 1,80p a.md | tr a b', 'ls | sort | uniq', 'cut -d, -f1 a.csv', 'date']) {
     assert.ok(isReadonlyCommand(c), c);
   }
@@ -66,8 +66,8 @@ test('brava: prva sesija uzme bravu, druga ne može pisati ali može čitati', (
   assert.match(b.hookSpecificOutput.permissionDecisionReason, /worktree/);
   assert.strictEqual(h.decision(run(h.pre(root, 'Bash', { command: 'git commit -am x' }, 'B'))), 'deny');
   assert.strictEqual(run(h.pre(root, 'Bash', { command: 'git log' }, 'B')), null);
-  // /codex-worktree iz blokirane sesije: worktree i zapis bazne grane prolaze
-  const worktree = 'git worktree add ../p-codex-x -b codex/x && git config "branch.codex/x.base" "main"';
+  // pomoćni worktree iz blokirane sesije: worktree i zapis bazne grane prolaze
+  const worktree = 'git worktree add ../p-zadatak-x -b claude/x && git config "branch.claude/x.base" "main"';
   assert.strictEqual(run(h.pre(root, 'Bash', { command: worktree }, 'B')), null);
   assert.strictEqual(run(h.pre(root, 'Read', { file_path: file }, 'B')), null);
   assert.strictEqual(run(h.pre(root, 'Write', { file_path: file, content: 'z' }, 'A')), null);

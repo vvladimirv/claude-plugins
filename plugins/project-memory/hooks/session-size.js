@@ -39,11 +39,6 @@ function contextTokens(jsonl) {
     } catch {
       continue;
     }
-    // Codex input_tokens već uključuje keš; kumulativni total_token_usage nije veličina konteksta.
-    if (entry.type === 'event_msg' && entry.payload?.type === 'token_count') {
-      const last = entry.payload.info?.last_token_usage;
-      if (Number.isFinite(last?.input_tokens)) return last.input_tokens;
-    }
     const u = entry && !entry.isSidechain && entry.message && entry.message.usage;
     if (!u) continue;
     return (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);

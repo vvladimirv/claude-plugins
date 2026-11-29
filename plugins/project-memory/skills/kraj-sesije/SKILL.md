@@ -88,7 +88,6 @@ Traži u folderu koji testiraš i uzmi prvo što postoji:
 Ako nema ničega, pitaj korisnika koju komandu da pokreneš.
 
 ## Preporuka modela
-U Codexu zadrži korisnikov izabrani model; preporuči samo potreban nivo razmišljanja iz dostupnih postavki. Nazivi ispod važe za Claude Code.
 
 - **Opus, effort visok:** arhitektura, refaktor, istraživanje, analiza, plan, odluka, migracija, sigurnost, težak bug.
 - **Haiku, effort nizak:** STATUS, dokumentacija, pravopis, dijakritika, tekst, README, CHANGELOG, čišćenje.

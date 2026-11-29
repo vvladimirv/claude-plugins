@@ -1,4 +1,4 @@
-// Pre-commit (kickstart šablon): važi za svakog ko commituje, bilo da je to Claude, Codex ili čovjek.
+// Pre-commit (kickstart šablon): važi za svakog ko commituje, bilo da je to Claude ili čovjek.
 // Provjerava: bravu drugog agenta, tajne, veličinu fajlova i brze testove. Bez npm zavisnosti.
 
 import fs from 'node:fs';
@@ -14,7 +14,7 @@ const problems = [];
 // 1. Brava: u folderu u kojem radi druga sesija ne commituje niko drugi.
 const lock = readJson(path.join(root, '.agent-lock.json'), null);
 if (lock && Date.now() - Date.parse(lock.heartbeat) < 20 * 60 * 1000) {
-  const session = process.env.CC_AGENT_SESSION_ID || process.env.CLAUDE_CODE_SESSION_ID || process.env.CODEX_THREAD_ID;
+  const session = process.env.CC_AGENT_SESSION_ID || process.env.CLAUDE_CODE_SESSION_ID;
   const mine = session === lock.session_id;
   if (!mine) {
     problems.push(`Brava: ovaj folder uređuje druga sesija (${lock.agent}, od ${new Date(lock.since).toLocaleTimeString()}). `
