@@ -3,7 +3,7 @@
 **Ažurirano:** 2026-11-29 · Faza 3: usklađivanje pluginova i lični sloj (`claude-licno`)
 
 ## Radi
-- Šest pluginova: guard 0.13.0, kickstart 0.7.4, memory 0.10.0, quality 0.2.3, market 0.1.1, radni-stol 0.1.3; šabloni 0.5.2. Detalji: README i docs/UNIVERZALNI-PLUGINI.md.
+- Šest pluginova: guard 0.13.0, kickstart 0.7.5, memory 0.10.1, quality 0.2.3, market 0.1.1, radni-stol 0.1.3; šabloni 0.5.2. Detalji: README i docs/UNIVERZALNI-PLUGINI.md.
 - `project-guard`: tajne, kapija, brava (prepoznaje komande za čitanje: git, diff, petlje, PowerShell), sinhronizacija (i grana bez upstreama sa commitovima kojih nema na GitHubu), lični sloj (pull `claude-licno` i `claude-plugins`, poruka kad treba setup), obim, zavisnosti = ADR, Godot, limit fajlova, `/grane`, `/zdravlje` (šest pluginova + lični sloj), jedno upozorenje prije `claude --cloud` bez GitHub remotea ili sa necommitovanim izmjenama
 - Svi projekti: `/gdje-smo` (tabela, upozorenja, jedna preporuka); guard: chat van projekta, „već urađeno“ prije rada, blaži čuvar obima bez VIZIJA.md; `/kraj-sesije` i `/izdanje` predlažu provjere
 - `project-memory`: STATUS u kontekstu (≤ 30 linija, isto pravilo kao `/stanje`), napredak, pomoćne sesije, `/kraj-sesije` (ff-only, push po pravilu projekta, linija „Zadnja sesija“ u STATUS-u, pitanje za lekciju u `claude-licno/znanje/`), `/stanje`, `/vrati`, `/objavi`, `/izdanje`, `/docs-audit`
