@@ -1,6 +1,6 @@
 {
   "name": "project-memory",
-  "version": "0.10.3",
+  "version": "0.10.4",
   "description": "Memorija i napredak: STATUS.md, git log i napredak po blueprintu na startu sesije, upozorenje na veliku sesiju, pomoćne sesije koje same spoje rad (/gdje-smo, /stanje, /kraj-sesije, /pomocna, /vrati, /napredak, /objavi, /izdanje, /docs-audit)",
   "author": {
     "name": "vvladimirv",
