@@ -46,17 +46,17 @@ Trud: **mali** = do sat vremena · **srednji** = pola dana · **veći** = dan il
 | **project-guard** brava (`lock`) | radi | 17 sporih zapisa, do 0,9 s (na Edit/Write). | Isto kao gore: kratko pamćenje rezultata unutar iste sesije. | brže izmjene fajlova | mali |
 | **project-guard** „već urađeno“ (`duplicate`) | novo (0.13.0), radi | 4 spora zapisa, do 0,35 s po poruci; granica je 200 ms. Na ovoj sesiji javio se i van projekta i kad posao nije bio isti. | Pratiti sedmicu; ako ostane > 200 ms, keširati indeks kao `duplicate-warm`. | brži odgovor na svaku poruku | mali |
 | **project-guard** poruka „van projekta“ | radi | Dvije poruke su namjerne: jedna na startu, druga jednom uz prvi zahtjev za izmjenu (ima svoj test). | Ništa. | — | — |
-| **project-guard** sinhronizacija u drugom worktreeu | greška, nađena usput | Commit u `C:\tmp\analiza-alata` (komanda `cd … && git commit` iz sesije otvorene drugdje) sljedeća izmjena je prijavila kao „neko drugi je commitovao“. Uzrok nije nađen. | Ponoviti slučaj u testu i popraviti. | manje lažnih zaustavljanja | mali |
-| **project-guard** dijelovi za Codex (`portable.js`, `runtime-status.js`, `/codex-worktree`) | održava se, ne koristi | SISTEM.md: „Codex se više ne koristi“. Kod i skill ostaju, testovi ih čuvaju, a `/codex-worktree` je opis u listi skillova u svakoj sesiji. | Odluka o Codexu je već na listi u STATUS-u (stavka 3). Prijedlog: ukloniti `/codex-worktree` i Codex grane u guardu; `/grane` već radi isti posao. | jednostavniji guard, manje testova | srednji |
+| **project-guard** sinhronizacija u drugom worktreeu | greška, nađena usput | Commit u `C:\tmp\analiza-alata` (komanda `cd … && git commit` iz sesije otvorene drugdje) sljedeća izmjena je prijavila kao „neko drugi je commitovao“. Ponovilo se i drugi put (ista vrsta komande), pa je greška potvrđena; uzrok nije nađen. | Ponoviti slučaj u testu i popraviti. | manje lažnih zaustavljanja | mali |
+| **project-guard** dijelovi za Codex (`portable.js`, `runtime-status.js`, `/codex-worktree`) | održava se, ne koristi | SISTEM.md: „Codex se više ne koristi“. Kod i skill ostaju, testovi ih čuvaju, a `/codex-worktree` je opis u listi skillova u svakoj sesiji. | Odluka o Codexu je već na listi u STATUS-u (stavka 3). Prijedlog za odluku: ukloniti `/codex-worktree` i Codex grane u guardu (`/grane` radi isti posao), samo uz izričito „da“ i pojedinačnu listu. | jednostavniji guard, manje testova | srednji |
 | **project-guard** ostali hookovi (tajne, kapija, limit fajlova, obim, zavisnosti, Godot, cloud) | rade, nema grešaka | Nema. Dvije greške u logu (`SyntaxError` 29.11. u 20:18) potiču iz test-worktreea i ručnog pokretanja s neispravnim JSON-om, ne iz stvarne sesije. | Ništa. | — | — |
 | `/kraj-sesije` | **glavni alat**, oko 150 poziva | Najduži skill (16 KB), radi na sonnetu. | Ostaviti; kad se dalje mijenja, ne dodavati nove korake nego skraćivati. | — | — |
 | `/grane`, `/preuzmi-lock`, `/pomocna` | koriste se (17, 13, 3) | Nema. | Ništa. | — | — |
 | `/gdje-smo` | nov (29.11.), jedno pokretanje | Prerano za ocjenu. | Pogledati upotrebu za 2 sedmice. | — | — |
 | `/zdravlje`, `/kickstart`, `/adr`, `/ideja`, `/novi-projekat`, `/pomoc` | rijetko (1–2) | Nema. | Ništa. | — | — |
-| `/stanje`, `/vrati`, `/napredak`, `/objavi`, `/izdanje`, `/docs-audit`, `/pregled-izmjene`, `/nova-funkcija`, `/ui-izmjena`, `/poslovna-pravila`, `/pravila-pauza`, `/pravilo-u-hook`, `/provjera` | **nema traga na T8** | Postoje, dokumentovani, ali se ne pozivaju. `/stanje` radi isto što i korak u `/kraj-sesije`. | Ne brisati odmah. Kad Claude sam treba taj posao, neka ponudi komandu (tabela „Tok rada“ u PODSJETNIKU već to traži). Za mjesec dana: ono što se ni tada ne koristi spojiti u srodnu komandu (npr. `/stanje` u `/kraj-sesije`). | kraća lista komandi | mali (pregled), srednji (spajanje) |
+| `/stanje`, `/vrati`, `/napredak`, `/objavi`, `/izdanje`, `/docs-audit`, `/pregled-izmjene`, `/nova-funkcija`, `/ui-izmjena`, `/poslovna-pravila`, `/pravila-pauza`, `/pravilo-u-hook`, `/provjera` | **nema traga na T8** | Postoje, dokumentovani, ali se ne pozivaju. `/stanje` radi isto što i korak u `/kraj-sesije`. | **Ne brisati i ne spajati zbog nekorištenja.** Lakše pronaći: situacija „kad se desi X → komanda“ u PODSJETNIKU („Tok rada“), prijedlog u `/kraj-sesije` kad situacija odgovara (npr. `/izdanje` kad je milestone gotov) i dugme na Radnom stolu. | alati se koriste kad trebaju | mali do srednji |
 | **project-quality**: `/dubinska-provjera`, `/provjera-izgleda`, `/mockup-izgleda`, `/balans` | nema traga poziva | `docs/provjere` postoji samo u `pet-meds-reminder` (1 fajl). `lazni-trag` ima 37 `docs/bot-*.txt`, ali ih pravi vlastiti bot, ne `/balans`. STATUS već traži „prvu stvarnu probu na Sole-KP“. | Uraditi tu prvu probu kad `/kraj-sesije` ili `/izdanje` predloži provjeru (već ugrađeno u 0.13.0). | provjere stvarno počnu da se koriste | mali |
 | **project-market**: `/trziste`, `/isplativost` | nema traga | Nijedan projekat nema `docs/TRZISTE.md`; Oblak ima svoje skillove za isto (`istrazi`, `ocijeni`). | Odlučiti ko je vlasnik istraživanja tržišta: Oblak (SISTEM: „šta vrijedi praviti“) ili ovaj plugin. Jedan od dva skupa ide u pozadinu. | jedno mjesto za tržište | mali (odluka) |
-| **project-kickstart** agenti `arhitekta`, `ux-recenzent` + istoimeni skillovi | agent `arhitekta` 2 puta | Isti posao dva puta: agent (37 linija) i skill (45–49 linija) sa skoro istim tekstom; oba ulaze u listu opisa. | Ostaviti agente, a skillove svesti na jednu liniju „pozovi agenta“ ili ih ukloniti. | manje duplikata koji se razilaze | mali |
+| **project-kickstart** agenti `arhitekta`, `ux-recenzent` + istoimeni skillovi | agent `arhitekta` 2 puta | Isti posao dva puta: agent (37 linija) i skill (45–49 linija) sa skoro istim tekstom; oba ulaze u listu opisa. | Skillovi su Codex kopije agenata (čuva ih `test/skill-sync.test.js`). Ide uz odluku o Codexu, samo uz izričito „da“. | manje duplikata koji se razilaze | mali |
 | **radni-stol** | instaliran 28.11. | `/radni-stol` 4 poziva; ostalo prerano. | Ništa za sada. | — | — |
 | **Opisi skillova** (svih 35) | uvijek u kontekstu | ~6.900 znakova (~2.000 tokena) u svakoj sesiji, i van projekta. | Manje komandi (gornje stavke) samo po sebi smanjuje ovo. | ~300–600 tokena manje | dolazi uz ostalo |
 | **Stare grane** u `claude-plugins` | 38 grana na GitHubu, 0 otvorenih PR-ova | Sve su gotove ili napuštene; spajanje „squash“ ih ne briše. Isto je STATUS stavka 6. | Na GitHubu uključiti *Automatically delete head branches* (vlasnik, 1 klik), pa `/grane pocisti`. | lakše snalaženje u `/grane` | mali |
@@ -100,10 +100,14 @@ Trud: **mali** = do sat vremena · **srednji** = pola dana · **veći** = dan il
 - Stavka 2: guard 0.13.1. Poslije vlastitog commita sync više ne pokreće git (0,4–0,7 s na T8), a
   brava čita `info/exclude` iz fajlova, bez gita. Pozadinski fetch ostaje, jer košta samo ~13 ms.
 - Stavke 6 i 7 i lični sloj: vidi PR i commit u `claude-licno`.
-- Stavke 4 i 8 (Codex, skillovi `arhitekta` i `ux-recenzent`, koji su Codex kopije agenata) i
-  stavka 3 (Krojna lista) idu kao zasebni poslovi.
-- Stavke 5, 9 i 10 nisu popravke: 5 se dešava pri sljedećem `/kraj-sesije`, 9 je odluka vlasnika, a
-  10 dolazi za mjesec dana.
+- Ništa nije obrisano. Stavke 4 i 8 (Codex, skillovi `arhitekta` i `ux-recenzent`, koji su Codex
+  kopije agenata) čekaju izričito „da“ vlasnika s pojedinačnom listom. Stavka 3 (Krojna lista) je
+  zaseban posao u tom projektu.
+- Stavke 5 i 9 nisu popravke: 5 se dešava pri sljedećem `/kraj-sesije`, a 9 je odluka vlasnika.
+
+**Pravilo vlasnika (29.11.):** nijedan alat se ne briše i ne spaja zato što se nije koristio;
+„možda nisam znao kada i kako da ga koristim“. Za takve alate prijedlog je da se lakše pronađu i
+ponude u pravom trenutku. Brisanje ili spajanje samo uz izričito „da“, s pojedinačnom listom.
 
 ## Prioritetna lista (najveća korist, najmanje truda)
 
@@ -113,8 +117,8 @@ Trud: **mali** = do sat vremena · **srednji** = pola dana · **veći** = dan il
    projektu). Oko pola sekunde manje na većini komandi. *Srednji trud.*
 3. **Krojna lista: lokalni klon na svjež master**, pa dogovor da kopije za cloud ne budu lokalno
    vidljive kao skillovi. Nema više dvije `/kraj-sesije`. *Srednji trud, posao u KL.*
-4. **Odluka o Codexu** (već STATUS stavka 3): ukloniti `/codex-worktree` i Codex grane u guardu.
-   *Mali trud za odluku, srednji za izmjenu.*
+4. **Odluka o Codexu** (već STATUS stavka 3): ukloniti `/codex-worktree` i Codex grane u guardu,
+   samo uz izričito „da“ i pojedinačnu listu. *Mali trud za odluku, srednji za izmjenu.*
 5. **Prva stvarna provjera** (`/dubinska-provjera` ili `/provjera-izgleda` na jednom projektu)
    kad je `/kraj-sesije` sljedeći put predloži, da se vidi da li quality alati vrijede. *Mali trud.*
 6. **Obrisati zapis za nepostojeći worktree Oblaka** iz `installed_plugins.json` (preko
@@ -122,7 +126,9 @@ Trud: **mali** = do sat vremena · **srednji** = pola dana · **veći** = dan il
    jasan. *Mali trud.*
 7. **Uključiti automatsko brisanje grana na GitHubu** i pokrenuti `/grane pocisti`
    (STATUS stavka 6). *Mali trud, jedan klik vlasnika.*
-8. **Skillovi `arhitekta` i `ux-recenzent`**: ostaviti samo agente. *Mali trud.*
-9. **Ko vodi istraživanje tržišta**: Oblak ili project-market; drugi skup u pozadinu. *Mali trud (odluka).*
-10. **Za mjesec dana** pogledati upotrebu komandi bez traga i spojiti one koje se ni tada ne
-    koriste. *Mali trud.*
+8. **Skillovi `arhitekta` i `ux-recenzent`**: idu uz odluku o Codexu, samo uz izričito „da“. *Mali trud.*
+9. **Ko vodi istraživanje tržišta**: Oblak ili project-market. Oba skupa ostaju; odluka samo kaže
+   koji Claude nudi prvi. *Mali trud (odluka).*
+10. **Neiskorištene komande lakše pronaći, ne brisati**: u PODSJETNIKU („Tok rada“) svaka dobija
+    situaciju „kad se desi X → komanda“, `/kraj-sesije` ponudi jednu kad situacija odgovara, a Radni
+    stol dobija dugme. *Mali do srednji trud.*
