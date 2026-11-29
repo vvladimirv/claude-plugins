@@ -1,6 +1,7 @@
 # STATUS
 
 **Ažurirano:** 2026-11-29 · Faza 3: usklađivanje pluginova i lični sloj (`claude-licno`)
+**Zadnja sesija:** f811f2f5-11b1-415f-ad30-0f59a33b542c · DESKTOP-T8J0JEQ · claude-desktop · grana main · 2026-11-29
 
 ## Radi
 - Šest pluginova: guard 0.13.1, kickstart 0.7.5, memory 0.10.2, quality 0.2.3, market 0.1.1, radni-stol 0.1.3; šabloni 0.5.2. Detalji: README i docs/UNIVERZALNI-PLUGINI.md.
@@ -14,12 +15,10 @@
 - Spor hook u `~/.claude/pravila.log` sada navodi i sporo pravilo.
 
 ## Sljedeće
-1. Radni stol: spojiti PR #39, `node scripts/setup.js --apply` na oba računara, snimak panela u dva projekta (radi vlasnik). Predaja: `claude-licno/SISTEM.md`
-2. Spojiti PR Faze 3, pa na oba računara `node scripts/setup.js --apply` i novi chat; `/zdravlje` treba pokazati šest pluginova i lični sloj
-3. Odluka o Codexu: prijedlog šta ukloniti (korist i rizik po stavci) je u bilješkama Faze 3; uklanjanje tek uz „da“
-4. Poslije nekoliko dana pogledati `pravila.log`: ako je PreToolUse i dalje > 1 s, zapis kaže koje pravilo
-5. Prva stvarna proba `/dubinska-provjera` i `/provjera-izgleda` na `Sole-KP`; `/trziste` i `/isplativost` na stvarnoj ideji
-6. `/grane pocisti` ovdje i u `inhome`; uključiti *Automatically delete head branches* na GitHubu
+1. Analiza alata (`docs/provjere/analiza-alata-2026-11-29.md`): radi sesija „Nastavak ispravki“; čeka izričito „da“ vlasnika: ukloniti Codex (uz skillove `arhitekta`, `ux-recenzent`), obrisati 37 starih grana (`/grane pocisti`); otvorena greška: sync lažno prijavi vlastiti commit u drugom worktreeu
+2. Neiskorištene komande ne brisati: dodati „kad se desi X → komanda“ u PODSJETNIK i prijedlog u `/kraj-sesije`
+3. Krojna lista: lokalni klon na svjež `master` (stare kopije skillova 0.4.x); radi se u tom projektu
+4. Prva stvarna proba `/dubinska-provjera` i `/provjera-izgleda` na `Sole-KP`; `/trziste` i `/isplativost` na stvarnoj ideji
 
 ## Blokeri / otvorena pitanja
 - Cloud okruženje `moji-pluginsi`: setup skripta `# v3` iz README.md i `CLAUDE_CODE_PLUGIN_DIR_WATCH=1`, pa provjera verzija u novoj sesiji
