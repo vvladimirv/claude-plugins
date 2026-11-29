@@ -112,7 +112,7 @@ test('kraj-sesije auto: STATUS.md ne dira, brava istom naredbom, bez pitanja št
   assert.match(s, /STATUS\.md[^\n]*samo glavna/);
   assert.match(s, /naredbom iz koraka 9/);
   assert.doesNotMatch(s, /node -e/, 'naredba za bravu postoji samo jednom (test/lock-release čita prvu)');
-  assert.match(s, /[Kk]oraci 6, 7a, 8 i 9/);
+  assert.match(s, /[Kk]oraci 6, 7a, 7b, 8 i 9/);
 });
 
 test('kraj-sesije auto: argument i alati', () => {

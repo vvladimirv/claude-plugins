@@ -19,6 +19,7 @@ const checks = require('../scripts/checks');
 const selfupdate = require('./lib/selfupdate');
 const personal = require('./lib/personal');
 const cloud = require('./lib/cloud');
+const duplicate = require('./lib/duplicate');
 
 function safe(name, fn, fallback = null) {
   const t = Date.now();
@@ -66,6 +67,7 @@ function context(event, text) {
 function sessionStart(input, root) {
   safe('hooksPath', () => session.ensureHooksPath(root));
   safe('prune', () => common.pruneState());
+  safe('duplicate-warm', () => duplicate.warm(root));
   const parts = [
     safe('selfupdate', () => selfupdate.sessionMessage(input)),
     safe('personal', () => personal.sessionMessage(input)),
@@ -80,6 +82,25 @@ function sessionStart(input, root) {
   return parts.length ? context('SessionStart', '# Pravila projekta (project-guard)\n\n' + parts.join('\n\n')) : null;
 }
 
+// Van projekta podsjetnik ide jednom po sesiji, a „već urađeno“ samo kad nađe sličan zapis.
+function outsideOnce(input) {
+  const prompt = (input.prompt || '').trim();
+  if (!prompt || prompt.startsWith('/') || !duplicate.isWork(prompt, scope.CHANGE)) return null;
+  const state = common.loadState('van-projekta', input.session_id);
+  if (state.rekao) return null;
+  common.saveState('van-projekta', input.session_id, { rekao: true });
+  return session.OUTSIDE_PROMPT;
+}
+
+function userPrompt(input, root) {
+  const outside = safe('outside', () => session.outsideProject(root), false);
+  return context('UserPromptSubmit', [
+    outside ? null : safe('scope-prompt', () => scope.promptCheck(input, root)),
+    outside ? safe('outside-prompt', () => outsideOnce(input)) : null,
+    safe('duplicate', () => duplicate.promptCheck(input, root, { changeRe: scope.CHANGE, outside })),
+  ].filter(Boolean).join('\n') || null);
+}
+
 const HANDLERS = {
   PreToolUse: preToolUse,
   PostToolUse: (input, root) => {
@@ -91,7 +112,7 @@ const HANDLERS = {
       safe('godot-export', () => godotExport.postCheck(input, root)),
     ].filter(Boolean).join('\n') || null);
   },
-  UserPromptSubmit: (input, root) => context('UserPromptSubmit', safe('scope-prompt', () => scope.promptCheck(input, root))),
+  UserPromptSubmit: userPrompt,
   SessionStart: sessionStart,
   SessionEnd: (input, root) => safe('lock-release', () => lock.release(input, root)),
   Stop: (input, root) => {
