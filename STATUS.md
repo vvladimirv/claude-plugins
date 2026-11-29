@@ -1,27 +1,28 @@
 # STATUS
 
 **Ažurirano:** 2026-11-30 · Faza 3: usklađivanje pluginova i lični sloj (`claude-licno`)
-**Zadnja sesija:** f138e5b9-325d-4c8f-8f8d-5d165897ca55 · DESKTOP-T8J0JEQ · claude-desktop · grana main · 2026-11-30
+**Zadnja sesija:** f814ec7e-45b0-4969-b2c7-ef7188db6d3a · DESKTOP-T8J0JEQ · claude-desktop · grana docs/status-poslije-grana · 2026-11-30
 
 ## Radi
-- Šest pluginova: guard 0.13.3, kickstart 0.7.6, memory 0.10.3, quality 0.2.3, market 0.1.1, radni-stol 0.1.4; šabloni 0.5.3. Detalji: README i docs/UNIVERZALNI-PLUGINI.md.
-- `project-guard`: tajne, kapija, brava (prepoznaje komande za čitanje: git, diff, petlje, PowerShell), sinhronizacija (i grana bez upstreama sa commitovima kojih nema na GitHubu), lični sloj (pull `claude-licno` i `claude-plugins`, poruka kad treba setup), obim, zavisnosti = ADR, Godot, limit fajlova, `/grane`, `/zdravlje` (šest pluginova + lični sloj), jedno upozorenje prije `claude --cloud` bez GitHub remotea ili sa necommitovanim izmjenama
-- Svi projekti: `/gdje-smo` (tabela, upozorenja, jedna preporuka); guard: chat van projekta, „već urađeno“ prije rada, blaži čuvar obima bez VIZIJA.md; `/kraj-sesije` i `/izdanje` predlažu provjere
+- Šest pluginova: guard 0.13.3, kickstart 0.7.7, memory 0.10.4, quality 0.2.3, market 0.1.1, radni-stol 0.1.4; šabloni 0.5.3. Detalji: README i docs/UNIVERZALNI-PLUGINI.md.
+- `project-guard`: tajne, kapija, brava (prepoznaje komande za čitanje: git, diff, petlje, PowerShell), sinhronizacija (i grana bez upstreama sa commitovima kojih nema na GitHubu), lični sloj (pull `claude-licno` i `claude-plugins`, poruka kad treba setup), obim, zavisnosti = ADR, Godot, limit fajlova, `/grane`, `/zdravlje` (šest pluginova + lični sloj), jedno upozorenje prije `claude --cloud` bez GitHub remotea ili sa necommitovanim izmjenama; spor hook u `~/.claude/pravila.log` navodi i sporo pravilo
+- Svi projekti: `/gdje-smo` (tabela, upozorenja, jedna preporuka); guard: chat van projekta, „već urađeno“ prije rada, blaži čuvar obima bez VIZIJA.md; `/izdanje` predlaže provjere, `/kraj-sesije` nudi najviše jednu komandu po situaciji (ista tabela situacija u PODSJETNIKU → „Tok rada“)
 - `project-memory`: STATUS u kontekstu (≤ 30 linija, isto pravilo kao `/stanje`), napredak, pomoćne sesije, `/kraj-sesije` (ff-only, push po pravilu projekta, linija „Zadnja sesija“ u STATUS-u, pitanje za lekciju u `claude-licno/znanje/`), `/stanje`, `/vrati`, `/objavi`, `/izdanje`, `/docs-audit`
 - `project-kickstart`: `/kickstart` (`--lagano`, `--postojeci`, `--nadogradi`), `/nova-funkcija`, `/ui-izmjena` (maketa kroz `/mockup-izgleda` kad postoji), `/adr`, `/pomoc`, agenti `arhitekta` i `ux-recenzent`
 - `project-quality`: `/dubinska-provjera`, `/provjera-izgleda`, `/mockup-izgleda`, `/balans` · `project-market`: `/trziste`, `/isplativost`
 - Testovi čuvaju: verziju plugina uz svaku izmjenu (`test/plugin-hash.js --upisi`), `model:` u skillovima, kopije funkcija guard → memory. CI: `plugins.yml` (Windows i Linux), `ci.yml` (Linux + `claude plugin validate .`).
 - `radni-stol` (ADR 0001): panel pored chata u desktop aplikaciji (gdje sam stao, dugmad koja samo upišu komandu, svi projekti); testovi `claude plugin test plugins/radni-stol` i u CI-ju.
-- Spor hook u `~/.claude/pravila.log` sada navodi i sporo pravilo.
 
 ## Sljedeće
-1. Analiza alata (`docs/provjere/analiza-alata-2026-11-29.md`): Codex uklonjen i sync popravljen (PR #46, 2026-11-30); čeka izričito „da“ vlasnika: obrisati 37 starih grana (`/grane pocisti`, lista prvo)
-2. Neiskorištene komande ne brisati: dodati „kad se desi X → komanda“ u PODSJETNIK i prijedlog u `/kraj-sesije`
+1. Na T8 `node scripts/setup.js --apply` i novi chat (kickstart 0.7.7, memory 0.10.4)
+2. Radni stol, dugme „Sada predlažem“: samo prijedlog, čeka odluku (ekrani → `/provjera-izgleda`, gotov milestone bez taga → `/izdanje`, STATUS > 30 linija → `/stanje`)
 3. Krojna lista: lokalni klon na svjež `master` (stare kopije skillova 0.4.x); radi se u tom projektu
 4. Prva stvarna proba `/dubinska-provjera` i `/provjera-izgleda` na `Sole-KP`; `/trziste` i `/isplativost` na stvarnoj ideji
 
 ## Blokeri / otvorena pitanja
 - Cloud okruženje `moji-pluginsi`: setup skripta `# v3` iz README.md i `CLAUDE_CODE_PLUGIN_DIR_WATCH=1`, pa provjera verzija u novoj sesiji
+- Na T8 `claude plugin test plugins/radni-stol`: test panela ističe na 5 s (i na čistom `main`; CI prolazi)
+- Lokalno ostali grana `claude/alati-1-2-6-8-17f857` (ne dirati) i folder `.claude/worktrees/lab-pomoc-ideja-provjera-0c70b6` bez grane, sa svojim commitovima: odluka vlasnika
 - Drugi računar (laptop) još nije podešen po uputstvu iz OneDrivea (`claude-licno` + setup)
 
 ## Ograničenja
