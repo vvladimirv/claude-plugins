@@ -210,10 +210,24 @@ function hhmm(iso) {
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
-function ensureExcluded(root) {
+// info/exclude je u glavnom .git folderu (i za worktree). Čita se iz fajlova; git (0,4-0,7 s na T8) samo kad ne ide.
+function excludePath(root) {
+  try {
+    const gitPath = path.join(root, '.git');
+    if (fs.statSync(gitPath).isDirectory()) return path.join(gitPath, 'info', 'exclude');
+    const wt = path.resolve(root, fs.readFileSync(gitPath, 'utf8').replace(/^gitdir:\s*/, '').trim());
+    const common = path.join(wt, 'commondir');
+    if (fs.existsSync(common)) return path.join(path.resolve(wt, fs.readFileSync(common, 'utf8').trim()), 'info', 'exclude');
+  } catch {
+    // pada na git ispod
+  }
   const rel = git(root, ['rev-parse', '--git-path', 'info/exclude']);
-  if (!rel) return;
-  const file = path.resolve(root, rel);
+  return rel ? path.resolve(root, rel) : null;
+}
+
+function ensureExcluded(root) {
+  const file = excludePath(root);
+  if (!file) return;
   const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   if (!cur.split(/\r?\n/).includes(LOCK)) {
     fs.mkdirSync(path.dirname(file), { recursive: true });

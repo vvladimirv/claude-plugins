@@ -12,7 +12,8 @@ const { isWrite, heldByOther } = require('./lock');
 const FETCH_MS = 10 * 60 * 1000;
 const SYNC_CMD = /\bgit\b[^|;&\n]*\b(pull|fetch|stash|merge|rebase)\b/i;
 const OWN_CHANGE = /\bgit\b[^|;&\n]*\b(commit|merge|pull|rebase|cherry-pick|revert|reset|am|checkout|switch)\b/i;
-const GIT_ENV = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
+const ADDS_ONLY = /\bgit\b[^|;&\n]*\b(commit|cherry-pick|revert|am)\b/i;
+const GIT_ENV ={ ...process.env, GIT_TERMINAL_PROMPT: '0' };
 
 function load(sid, root) {
   return loadState('sync', sid)[root] || {};
@@ -182,8 +183,14 @@ function afterTool(input, root) {
   if (!isGitRepo(root) || !OWN_CHANGE.test(cmd)) return;
   const sid = input.session_id;
   const s = load(sid, root);
+  const before = s.head;
   s.head = readHead(root);
   if (/\bpull\b/.test(cmd)) s.behind = behindCount(root) || 0;
+  else if (ADDS_ONLY.test(cmd) && !s.behind && before && s.countKey === `${before}..${readUpstream(root)}`) {
+    // Vlastiti commit samo dodaje na HEAD, a GitHub se nije pomjerio: i dalje nismo iza. Bez ovoga bi sljedeće
+    // pisanje brojalo ponovo (git proces na T8 košta 0,4-0,7 s), i to poslije svakog commita.
+    s.countKey = `${s.head}..${readUpstream(root)}`;
+  }
   save(sid, root, s);
 }
 

@@ -14,11 +14,11 @@ const MAX_STATUS_LINES = 30;
 const MAX_STATUS_CHARS = 3000;
 const GIT_LOG_COUNT = 10;
 
-// Korisnik nije programer: projekat ga vodi korak po korak, pa svaki završen korak kaže šta je sljedeće.
+// Svaki završen korak kaže šta je sljedeće. Ostalo o korisniku (nije programer, bez žargona) je u GLOBALNO.md;
+// ovdje ostaje pola rečenice za cloud sesije, koje GLOBALNO.md nemaju.
 const GUIDE = '## Vođenje korisnika\n'
-  + 'Korisnik nije programer, uči kroz rad i želi da ga projekat vodi. Kad završiš korak ili čekaš korisnika, zadnja linija odgovora je '
-  + '`➡️ Sljedeće:` sa jednom konkretnom stvari: komanda koju kuca (npr. `/kraj-sesije`), šta da proba i kako, '
-  + 'ili odluka koju treba donijeti. Bez žargona; nov pojam objasni u pola rečenice.';
+  + 'Kad završiš korak ili čekaš korisnika (nije programer), zadnja linija odgovora je `➡️ Sljedeće:` sa jednom '
+  + 'konkretnom stvari: komanda koju kuca, šta da proba ili odluka.';
 
 // Glavna sesija samostalne zadatke daje pomoćnim sesijama (kartica, klik korisnika). Pomoćna radi u worktreeu, ali u
 // worktreeu je i nova sesija iz štafete, pa pomoćnu prepoznaje po svom promptu.
@@ -88,7 +88,22 @@ function trimStatus(text) {
   }
   if (cut) radiText += CUT_NOTE + '\n';
 
-  return sections.map((s) => (s === radi ? radiText : s.lines.join('\n'))).join('\n').trimEnd();
+  return capTotal(sections.map((s) => (s === radi ? radiText : s.lines.join('\n'))).join('\n').trimEnd());
+}
+
+// „Sljedeće“ i „Blokeri“ idu cijeli, ali jedna stavka zna imati hiljadu znakova (lazni-trag: 4 KB). Tada se svaka
+// preduga linija skrati, a ako ni to nije dovoljno, cijeli tekst; detalji ostaju u STATUS.md.
+const MAX_LINE_CHARS = 280;
+const LINE_NOTE = ' … (dalje u STATUS.md)';
+
+function capTotal(text) {
+  if (text.length <= MAX_STATUS_CHARS) return text;
+  let out = text.split('\n')
+    .map((l) => (l.length > MAX_LINE_CHARS ? l.slice(0, MAX_LINE_CHARS).trimEnd() + LINE_NOTE : l))
+    .join('\n');
+  if (out.length > MAX_STATUS_CHARS) out = out.slice(0, MAX_STATUS_CHARS).trimEnd() + CUT_NOTE;
+  else if (!out.includes('skraćeno')) out += CUT_NOTE;
+  return out;
 }
 
 function buildContext({ statusText, gitLog, uncommitted, progress, worktree }) {

@@ -41,11 +41,12 @@ Trud: **mali** = do sat vremena · **srednji** = pola dana · **veći** = dan il
 | Alat | Stanje | Problem | Prijedlog | Korist | Trud |
 |---|---|---|---|---|---|
 | **project-memory** start sesije (STATUS + 10 commitova) | radi na svakom startu | Pravilo „≤ 30 linija“ ne ograničava veličinu: u `lazni-trag` jedna stavka „Sljedeće“ ima ~1.500 znakova, ukupno 6,7 KB. Plus blokovi „Pomoćne sesije“ i „Vođenje korisnika“ na svakom startu. | Ograničiti i po broju znakova (npr. 2.500); preduga stavka se skrati uz „…“. „Vođenje korisnika“ već piše u GLOBALNO.md (nije programer, objasni pojam): ostaviti samo liniju `➡️ Sljedeće`. | ~1.000–1.500 tokena manje na svakom startu u velikim projektima | mali |
-| **project-memory** `session-size` (upozorenje o veličini razgovora) | radi | Na ovoj sesiji javio ~119k tokena odmah poslije pozadinskog zadatka; procjena je možda pregruba (pretpostavka, nije provjereno). | Provjeriti kako broji (šta ulazi u zbir) na jednoj stvarnoj sesiji. | manje lažnih upozorenja | mali |
+| **project-memory** `session-size` (upozorenje o veličini razgovora) | radi | Nema: broji stvarnu potrošnju iz zapisa razgovora (provjereno u kodu). Ranija sumnja je bila pogrešna. | Ništa. | — | — |
 | **project-guard** sinhronizacija (`sync`) | radi, najsporiji dio | Kriv za 110 od 140 sporih zapisa u `pravila.log`; srednje 229 ms, najviše 1,9 s. Pokreće se za skoro svaku Bash/PowerShell komandu jer većinu tretira kao pisanje. Pozadinski `git fetch` na Windowsu sam košta 150–300 ms. | Pokrenuti provjeru najviše jednom u minuti po projektu (zapamćen rezultat), a pozadinski fetch pustiti tek kad je prošlo 10 min i kad komanda zaista piše. | oko pola sekunde manje na većini komandi | srednji |
 | **project-guard** brava (`lock`) | radi | 17 sporih zapisa, do 0,9 s (na Edit/Write). | Isto kao gore: kratko pamćenje rezultata unutar iste sesije. | brže izmjene fajlova | mali |
 | **project-guard** „već urađeno“ (`duplicate`) | novo (0.13.0), radi | 4 spora zapisa, do 0,35 s po poruci; granica je 200 ms. Na ovoj sesiji javio se i van projekta i kad posao nije bio isti. | Pratiti sedmicu; ako ostane > 200 ms, keširati indeks kao `duplicate-warm`. | brži odgovor na svaku poruku | mali |
-| **project-guard** poruka „van projekta“ | radi | Ista poruka stigne dva puta: na startu sesije i uz prvu poruku. | Ostaviti samo jednu (onu na startu). | manje ponavljanja | mali |
+| **project-guard** poruka „van projekta“ | radi | Dvije poruke su namjerne: jedna na startu, druga jednom uz prvi zahtjev za izmjenu (ima svoj test). | Ništa. | — | — |
+| **project-guard** sinhronizacija u drugom worktreeu | greška, nađena usput | Commit u `C:\tmp\analiza-alata` (komanda `cd … && git commit` iz sesije otvorene drugdje) sljedeća izmjena je prijavila kao „neko drugi je commitovao“. Uzrok nije nađen. | Ponoviti slučaj u testu i popraviti. | manje lažnih zaustavljanja | mali |
 | **project-guard** dijelovi za Codex (`portable.js`, `runtime-status.js`, `/codex-worktree`) | održava se, ne koristi | SISTEM.md: „Codex se više ne koristi“. Kod i skill ostaju, testovi ih čuvaju, a `/codex-worktree` je opis u listi skillova u svakoj sesiji. | Odluka o Codexu je već na listi u STATUS-u (stavka 3). Prijedlog: ukloniti `/codex-worktree` i Codex grane u guardu; `/grane` već radi isti posao. | jednostavniji guard, manje testova | srednji |
 | **project-guard** ostali hookovi (tajne, kapija, limit fajlova, obim, zavisnosti, Godot, cloud) | rade, nema grešaka | Nema. Dvije greške u logu (`SyntaxError` 29.11. u 20:18) potiču iz test-worktreea i ručnog pokretanja s neispravnim JSON-om, ne iz stvarne sesije. | Ništa. | — | — |
 | `/kraj-sesije` | **glavni alat**, oko 150 poziva | Najduži skill (16 KB), radi na sonnetu. | Ostaviti; kad se dalje mijenja, ne dodavati nove korake nego skraćivati. | — | — |
@@ -90,6 +91,19 @@ Trud: **mali** = do sat vremena · **srednji** = pola dana · **veći** = dan il
   koliko često pogode; za to je dovoljno pogledati sedmicu razgovora, bez novog alata.
 - **Sitne komande koje niko ne kuca** (`/stanje`, `/napredak`…) ne pomažu cilju ako ih Claude ne
   ponudi sam. Bolje manje komandi koje Claude zaista nudi nego mnogo koje stoje.
+
+## Šta je urađeno poslije analize (vlasnik: „ispravi sve“, 29.11.)
+- Stavka 1: memory 0.10.2. Preduge linije u „Sljedeće“ i „Blokerima“ se skrate, a STATUS u kontekstu
+  ima najviše ~3.000 znakova. Start sesije u `lazni-trag` pao je sa 6,7 KB na 4,5 KB. „Vođenje
+  korisnika“ je skraćeno na jednu rečenicu; pola rečenice „nije programer“ ostaje zbog cloud sesija,
+  koje nemaju GLOBALNO.md.
+- Stavka 2: guard 0.13.1. Poslije vlastitog commita sync više ne pokreće git (0,4–0,7 s na T8), a
+  brava čita `info/exclude` iz fajlova, bez gita. Pozadinski fetch ostaje, jer košta samo ~13 ms.
+- Stavke 6 i 7 i lični sloj: vidi PR i commit u `claude-licno`.
+- Stavke 4 i 8 (Codex, skillovi `arhitekta` i `ux-recenzent`, koji su Codex kopije agenata) i
+  stavka 3 (Krojna lista) idu kao zasebni poslovi.
+- Stavke 5, 9 i 10 nisu popravke: 5 se dešava pri sljedećem `/kraj-sesije`, 9 je odluka vlasnika, a
+  10 dolazi za mjesec dana.
 
 ## Prioritetna lista (najveća korist, najmanje truda)
 
