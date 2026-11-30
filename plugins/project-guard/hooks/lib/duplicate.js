@@ -99,7 +99,7 @@ function candidates(root, outside) {
     }
   };
   if (!outside && isGitRepo(root)) {
-    add('git log', git(root, ['log', '-300', '--no-merges', '--format=%h %s']).split('\n'), '');
+    add('git log', gitSubjects(root), '');
   }
   if (!outside) {
     add('STATUS.md', doneLines(readSmall(path.join(root, 'STATUS.md'))));
