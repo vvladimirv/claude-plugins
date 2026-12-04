@@ -54,12 +54,26 @@ Pogledaj **svaki** snimak (Read na PNG), ne samo tabelu. Za svaki ekran ocijeni:
 - rad samo tastaturom: tab redoslijed i vidljiv fokus (provjeri ručno na 2–3 ključna formulara kroz Playwright `keyboard.press('Tab')` ako je potrebno);
 - uloge: korisnik ne vidi meni ili dugme za radnju koju ne smije izvršiti.
 
+## 3b. Stanja, interakcije i cjelina (ovdje pregledi najčešće propuštaju)
+Snimak početnog stanja s demo podacima nije dovoljan. Ljudski stručnjak prolazi i ovo; snimi ručno (Playwright klik/unos, ili `--ekran` sa posebnom putanjom) bar za ključne ekrane:
+- **Stanja:** prazno, puno (dugi nazivi, 50+ redova), greška validacije, učitavanje, prvi start, otvoren dijalog, otvoren bočni panel ili meni, poslije poništavanja (Undo).
+- **Tekst i veličina:** najduži jezik/naziv, uvećan font (browser zoom 200 % ili sistemski font), najuža i najšira ciljna širina.
+- **Mapa funkcija:** tabela funkcija → ekran → broj klikova od početnog ekrana → povezane funkcije i gdje su. Traži: povezane radnje razbacane po ekranima, istu radnju pod dva naziva, važnu radnju dublje od 3 klika, rijetku radnju na najvidljivijem mjestu, "Podešavanja" kao skladište.
+- **Isti podatak na više mjesta:** isti broj/mjera prikazan na dva ekrana (panel, tabela, izvoz, PDF, narudžba) mora biti isti. Uporedi ih na istom primjeru; razlika je 🔴 (npr. panel pokazuje mjeru prije korekcija, tabela poslije).
+- **Hijerarhija:** jedna glavna radnja po ekranu i ona je najuočljivija; grupisanje po blizini i poravnanju; plutajuće dugme ne prekriva sadržaj na dnu skrola.
+- **Kognitivni prolaz:** 3–5 najčešćih zadataka korak po korak: zna li korisnik šta da uradi, vidi li kontrolu, razumije li natpis, vidi li da je uspjelo?
+- **Mjere pristupačnosti** (izvori na dnu): kontrast teksta ≥ 4,5:1 (velik ≥ 3:1), ikone i obrubi ≥ 3:1; dodirna površina ≥ 24×24 CSS px (WCAG 2.2 AA), na telefonu 48×48 dp (Android); značenje ne samo bojom.
+- **Desktop (Electron) aplikacija:** `snimci.js` radi po URL-u. Za Electron pokreni aplikaciju preko Playwrighta (`const { _electron } = require('playwright'); const app = await _electron.launch({ args: ['.'] }); const page = await app.firstWindow();`) i prođi iste ekrane ručno, ili navedi u izvještaju da desktop dio nije snimljen.
+
+Ocjenjuj u odvojenim prolazima (raspored i hijerarhija → mapa funkcija → pristupačnost → tekst), pa spoji; jedan prolaz propušta više.
+
 ## 4. Izvještaj
 `docs/provjere/IZGLED-<YYYY-MM-DD>.md` (ili mjesto koje projekt koristi), bez izmjene koda:
 1. Sažetak u 3–5 rečenica.
 2. Prijedlozi rangirani po važnosti (🔴 smeta radu ili pristupačnosti, 🟡 dosljednost i čitljivost, 🟢 dorada). Uz svaki: ekran(i), širina, uloga, šta je problem, prijedlog i koji token ili komponenta se mijenja. Grupiši isti problem s više ekrana u jednu stavku.
 3. Pristupačnost po pravilu iz axe-a (kritično i ozbiljno prvo).
-4. Šta nije provjereno (ekrani bez podataka, uloge bez demo naloga, Lighthouse iza prijave).
+4. Mapa funkcija (iz 3b) i nalazi o povezanosti funkcija.
+5. Šta nije provjereno (ekrani bez podataka, uloge bez demo naloga, stanja koja nisu snimljena, Lighthouse iza prijave). Svaki ekran ima bar jedan red: nalaz ili "provjereno, bez nalaza".
 
 Korisniku pošalji sažetak, 2–3 najvažnija prijedloga i link na izvještaj. Za novi izgled ponudi `/mockup-izgleda`, a za ispravke `/ui-izmjena`.
 
@@ -69,3 +83,19 @@ Vizuelni regresijski testovi pamte kako ekrani izgledaju i padnu kad izmjena ne�
 - Referentne snimke (baseline) pravi u istom okruženju u kojem će testovi raditi (isti OS i fontovi), inače padaju zbog razlike u iscrtavanju.
 - Nove ili promijenjene referentne snimke usvoji **tek uz korisnikov OK**, nakon što ih vidi.
 - U CI ih stavi odvojeno od brzih testova; ako projekt nema CI, dodaj ih u obavezne provjere samo ako su stabilni lokalno.
+
+## Učenje (poslije svakog pregleda)
+Skill ne uči sam. Svaka greška koju korisnik nađe **poslije** ovog pregleda je promašaj: dopiši ga u "Promašaji" (datum, projekat, šta, koja provjera bi ga uhvatila) i, ako treba, novu provjeru u 3b, u istom PR-u u `claude-plugins` (verzija plugina gore). Pravila koja se mijenjaju (WCAG, Android, Material) provjeri na zvaničnom izvoru u trenutku korištenja.
+
+## Promašaji (provjeri svaki put)
+- 2026-11 (Pet Meds, Lažni trag): snimci stariji od zadnje izmjene izgleda; pregled je ocjenjivao stari izgled. Snimaj iz zadnjeg commita i navedi ga.
+- 2026-11 (Pet Meds): plutajuće dugme je prekrivalo kvačicu na dnu liste; snimi dno svakog skrolanog ekrana.
+- 2026-11 (Pet Meds): poslije više propuštenih dana vidjela se najstarija stavka, a današnja ne; snimi stanje "poslije pauze od N dana".
+- 2026-11 (KL Pro): panel dijela je pokazivao mjeru reza prije korekcija, a tabela i narudžba poslije; vidi "Isti podatak na više mjesta".
+- 2026-11 (KL Pro): forma je za L-ugaoni govorila "preko", a krojna lista je rezala "između"; natpis u formi uporedi s izlazom (lista, PDF).
+
+## Izvori
+- WCAG 2.2 (kontrast 1.4.3/1.4.11, cilj 2.5.8): https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
+- Android pristupačnost (48 dp, kontrast): https://developer.android.com/guide/topics/ui/accessibility/apps
+- NN/g heuristike i težina problema: https://www.nngroup.com/articles/ten-usability-heuristics/ · https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
+- Playwright Electron: https://playwright.dev/docs/api/class-electron
