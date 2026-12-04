@@ -12,6 +12,7 @@
 - Funkcije (ugovor): `docs/INVENTAR-FUNKCIJA.md`
 - Trenutno stanje: `STATUS.md` · Historija: `git log`
 - Odluke: `docs/adr/`
+- Alati, mjerila kvaliteta i naučene lekcije: `docs/ALATI.md`
 <!-- UPUTA: ako ima UI, dodaj: - Dizajn sistem: `docs/DIZAJN-SISTEM.md` · Ekrani: `docs/EKRANI.md` -->
 
 ## Komande
@@ -31,5 +32,6 @@
 9. **Dokumenti**: jedna tema = jedan fajl. Ne pravi nove .md fajlove u korijenu. Završen plan ide u `docs/arhiva/`.
 10. **Paralelni rad**: jedan agent = jedan worktree = jedna grana. Ako u korijenu postoji `.agent-lock.json` sa `heartbeat` mlađim od 20 minuta, a nije tvoj, ne mijenjaj fajlove u ovom folderu. Radi u svom worktreeu. Pre-commit odbija commit iz tuđe sesije.
 11. **Isti problem drugdje**: kad popraviš grešku ili nespretan prikaz, pretraži projekat za isti obrazac (isti upit, ista vrsta liste, isti parametar). Mjesta sa istim uzrokom popravi u istom koraku, svako sa svojim testom. Mjesta koja samo liče navedi korisniku da odluči. U odgovoru reci šta je pretraženo i šta je nađeno, i kad nije nađeno ništa.
+12. **Alati uče kroz zapis**: alati ne uče sami. Poslije korištenja alata zapiši ono što je propustio ili našao na internetu (sa izvorom i datumom) po pravilu iz `docs/ALATI.md`. Ništa novo → ništa ne piši.
 <!-- UPUTA: ako ima UI, dodaj:
-12. **UI**: boje, razmaci i fontovi samo iz fajla tokena. Ekrani se slažu od komponenti iz kataloga. UI izmjena prvo navede pogođene ekrane iz `docs/EKRANI.md`. -->
+13. **UI**: boje, razmaci i fontovi samo iz fajla tokena. Ekrani se slažu od komponenti iz kataloga. UI izmjena prvo navede pogođene ekrane iz `docs/EKRANI.md`. -->

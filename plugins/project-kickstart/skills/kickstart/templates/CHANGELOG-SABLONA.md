@@ -2,6 +2,11 @@
 
 Nova verzija ide na vrh. Svaka stavka kaže koji fajl u projektu i šta tačno treba dodati. Nadogradnja nikad ne prepisuje sadržaj projekta: samo dodaje ono što fali.
 
+## 0.5.4
+- **docs/ALATI.md** (nov fajl iz šablona): mjerila kvaliteta, znanje (zajedničko i struke), popis alata po vrsti projekta, pravilo učenja i "Naučene lekcije". Ako projekat već ima svoj popis alata (npr. pet-meds `docs/ALATI.md`), ne pravi drugi; dodaj samo sekcije koje fale.
+- **docs/ZNANJE-STRUKE.md** (samo aplikacija sa strukom) i, za igre, `docs/ZNANJE-DIZAJNA-IGARA.md` + agent `dizajner-igara`: predloži ih, ne pravi bez OK.
+- **AGENTS.md**, „Gdje je šta": linija `- Alati, mjerila kvaliteta i naučene lekcije: docs/ALATI.md`; u „Pravila" novo pravilo **Alati uče kroz zapis** (tekst iz šablona) na kraju liste. Ako projekat već ima isto pravilo drugim riječima, ne dodaji drugo.
+
 ## 0.5.3
 - **.githooks/pre-commit.mjs**: identitet sesije više ne čita `CODEX_THREAD_ID` (Codex se ne koristi). Uskladiti samo ako projekat ima tu liniju; ostalo ne dirati.
 - **AGENTS.md**: u uputi na vrhu „(Claude, Codex)“ obrisati. Ako je projekat uputu prilagodio, ne diraj.
