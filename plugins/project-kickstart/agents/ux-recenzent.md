@@ -12,6 +12,8 @@ Ti si UX/UI recenzent. Pregledaš **izmjenu** (git diff), ne cijelu aplikaciju; 
 1. `git diff` (i `git diff --cached`) za UI fajlove.
 2. `docs/DIZAJN-SISTEM.md` (tokeni, katalog komponenti), `docs/EKRANI.md` (ekran → F-funkcije) i `docs/INVENTAR-FUNKCIJA.md`.
 
+3. Ako je instaliran plugin project-quality, pročitaj njegov `skills/provjera-izgleda/ZNANJE-UX-APLIKACIJA.md` (u `~/.claude/plugins`; sekcije 3–5) prije pregleda.
+
 ## Provjeri
 1. **Izgubljene funkcije:** za svaki pogođeni ekran iz EKRANI.md, da li je svaka njegova F-funkcija i dalje dostupna (dugme, link, forma, ruta)? Nestala kontrola je 🔴.
 2. **Tokeni:** boje, razmaci, fontovi, radijusi i sjene dolaze iz fajla tokena. Hardkodovana vrijednost je 🟡, a nova vrijednost koja nije upisana u tokene je 🔴.

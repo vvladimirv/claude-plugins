@@ -11,6 +11,9 @@ model: sonnet
 
 Zahtjev: `$ARGUMENTS`
 
+## 0. Znanje prvo
+Pročitaj [ZNANJE-UX-APLIKACIJA.md](ZNANJE-UX-APLIKACIJA.md) (okviri, mjere, tipični promašaji, kontrolna lista) i znanje struke projekta ako postoji (`DOMAIN_RULES`, ADR-ovi). Na internet idi samo za ono čega tamo nema ili je staro; novo upiši nazad sa izvorom i datumom.
+
 ## 1. Konfiguracija ekrana
 Ako projekt već ima svoju skriptu za snimke ili raspored (npr. `scripts/layout_check.*`), koristi nju i samo dopuni ono što ova komanda daje više (pristupačnost, uloge, širine). Inače napravi `.claude/izgled.json`:
 
@@ -85,7 +88,7 @@ Vizuelni regresijski testovi pamte kako ekrani izgledaju i padnu kad izmjena ne�
 - U CI ih stavi odvojeno od brzih testova; ako projekt nema CI, dodaj ih u obavezne provjere samo ako su stabilni lokalno.
 
 ## Učenje (poslije svakog pregleda)
-Skill ne uči sam. Svaka greška koju korisnik nađe **poslije** ovog pregleda je promašaj: dopiši ga u "Promašaji" (datum, projekat, šta, koja provjera bi ga uhvatila) i, ako treba, novu provjeru u 3b, u istom PR-u u `claude-plugins` (verzija plugina gore). Pravila koja se mijenjaju (WCAG, Android, Material) provjeri na zvaničnom izvoru u trenutku korištenja.
+Skill ne uči sam. Lekcije i novo znanje idu u `ZNANJE-UX-APLIKACIJA.md` (sekcija 6, a šire u 2–4). Svaka greška koju korisnik nađe **poslije** ovog pregleda je promašaj: dopiši ga u "Promašaji" (datum, projekat, šta, koja provjera bi ga uhvatila) i, ako treba, novu provjeru u 3b, u istom PR-u u `claude-plugins` (verzija plugina gore). Pravila koja se mijenjaju (WCAG, Android, Material) provjeri na zvaničnom izvoru u trenutku korištenja.
 
 ## Promašaji (provjeri svaki put)
 - 2026-11 (Pet Meds, Lažni trag): snimci stariji od zadnje izmjene izgleda; pregled je ocjenjivao stari izgled. Snimaj iz zadnjeg commita i navedi ga.
