@@ -20,7 +20,7 @@ Zahtjev: `$ARGUMENTS` (prazno = `sve` nad oblastima s najvećim rizikom: novac, 
 Tabela: oblast → pravilo/rizik → tehnika → gdje ide test. Pravila uzmi iz dokumentacije projekta (`docs/`, ADR-ovi, `/poslovna-pravila`, potvrde stručnjaka domene). Svako pravilo označi kao **potvrđeno** (izvor) ili **pretpostavka**. Pretpostavka nije dokaz greške: nalaz nad njom ide kao pitanje.
 
 ## 3. Tehnike
-Radi one iz argumenta, a za `sve` redom 3a, 3b, 3d, pa 3c ako projekt ima periode (godine, mjesece, obračune).
+Radi one iz argumenta, a za `sve` redom 3a, 3e, 3b, 3d, pa 3c ako projekt ima periode (godine, mjesece, obračune).
 
 **3a. Invarijante (property-based):** generator pravi slučajne, ali ispravne ulaze (iznose, datume, nizove radnji), a test provjerava pravilo koje važi za svaki ulaz. Tipična pravila:
 - zbir se čuva: duguje = potražuje, raspodjela po dijelovima daje tačno ukupan iznos, zaokruživanje ne gubi ni ne dodaje novac;
@@ -37,6 +37,14 @@ Koristi stvarne servise i bazu kao postojeći integracijski testovi (ne mockove 
 **3c. Simulacija više perioda:** skripta ili test na izmišljenoj organizaciji radi 2–3 perioda (godine) stvarnim tokom aplikacije: unos, obračun, zaključak, prenos. Na kraju svakog perioda zapiši kontrolne zbirove (salda, bilans, obaveze) u CSV/XLSX za ručno poređenje s Excelom ili s knjigovođom. Očekivane brojeve izračunaj nezavisno od koda koji se testira (ručna tabela, drugi način računanja), inače simulacija samo ponavlja grešku.
 
 **3d. Statička analiza:** tipovi (strogo za domenu i servise), sigurnosni linter, Semgrep (ako je dostupan) s pravilima za stack. Prijavi samo stvarne nalaze; pravilo koje daje šum utišaj u konfiguraciji uz razlog, ne po fajlu bez objašnjenja.
+
+**3e. Dosljednost između ekrana, radnji i izlaza** (greške koje korisnik vidi tek u stvarnom radu):
+- **Kopija čuva sve:** duplikat, "kopiraj", "preokrenuta kopija", "poništi brisanje" i uvoz/izvoz daju isti objekat osim ID-a. Test prolazi kroz **sva polja modela** (refleksijom ili listom iz sheme), ne ručno odabrana; novo polje bez kopiranja tada pada samo.
+- **Svako polje ima učinak:** za svako polje/kvačicu forme provjeri da promjena mijenja bar jedan izlaz (proračun, lista, PDF, narudžba) ili je izričito samo informativno. Kvačica koja gasi upozorenje a ne mijenja podatke je 🔴.
+- **Jedan izvor za izvedeni podatak:** isti izračunat broj na više mjesta (panel, tabela, izvoz, validacija prije slanja) dolazi iz iste funkcije i istog ulaza (uključujući ručne izmjene). Test: na slučajnom primjeru sva mjesta daju isti broj.
+- **Automatika prolazi vlastitu validaciju:** ono što napravi "složi/generiši automatski" mora proći validator iste aplikacije; ručna izmjena poslije automatike se ponovo validira i greška se javlja.
+- **Natpis = ponašanje:** tekst u formi (npr. "preko", "isto kao korpus") i izlaz rade isto; uporedi na primjeru za svaku opciju.
+- **Prebacivanje tamo-nazad:** promjena tipa pa povratak (npr. metalna ladica → obična) vraća zadane vrijednosti, ne ostavlja stare.
 
 **Uz ovo, ugrađeno u Claude Code:** `/code-review` (više nezavisnih pregleda logike po modulima) i `/security-review` (prava pristupa, unos, tajne). Predloži ih za module s najvećim rizikom. Najviši nivo `/code-review` pokreni samo kad ga korisnik ili pravila projekta traže, jer je skup.
 
@@ -56,3 +64,14 @@ Fajl `docs/provjere/DUBINSKA-<YYYY-MM-DD>.md` (ili mjesto koje projekt već kori
 6. Kako ponoviti: tačne komande.
 
 Korisniku javi rezultat u par rečenica, najozbiljniji nalaz prvi, uz link na izvještaj. Nijedan od ovih alata ne zamjenjuje stručnjaka domene: pravila mora potvrditi on.
+
+## Učenje (poslije svake provjere)
+Skill ne uči sam. Greška koju korisnik ili stručnjak nađe **poslije** ove provjere je promašaj: dopiši je u "Promašaji" (datum, projekat, šta, koja tehnika bi je uhvatila) i, ako je nova vrsta, pravilo u 3a/3e, u PR-u u `claude-plugins`.
+
+## Promašaji (provjeri svaki put)
+- 2026-11 (Pet Meds): doze su se čitale samo za zadnjih 8 dana, a pomjeren termin ima stariji datum, pa se data doza vraćala; simulacija mora pomjerati stavke starije od prozora koji aplikacija čita.
+- 2026-11 (KL Pro, ADR 0150): kopija elementa je gubila 15 polja; vidi "Kopija čuva sve".
+- 2026-11 (KL Pro, ADR 0155): provjera prije slanja i narudžba su čitale različite podatke (bez/sa ručnih izmjena); vidi "Jedan izvor".
+- 2026-11 (KL Pro, ADR 0162): kvačica "Kantovati leđa" nije mijenjala nijedan dio, a gasila je upozorenje; vidi "Svako polje ima učinak".
+- 2026-11 (KL Pro, ADR 0143): "Složi kuhinju" je pravio ono što Raspored odmah proglasi greškom, a ručna izmjena poslije nije javljala grešku; vidi "Automatika prolazi validaciju".
+- 2026-11 (KL Pro, ADR 0145): polja "Jedinični trošak" i "Prikaži u ponudi" nisu radila nigdje.
