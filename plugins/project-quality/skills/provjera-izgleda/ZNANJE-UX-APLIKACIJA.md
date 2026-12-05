@@ -32,6 +32,7 @@
 - Automatika ("složi sve") pravi stanje koje validator iste aplikacije proglasi greškom. (KL Pro ADR 0143)
 - Kopija/duplikat gubi polja. (KL Pro ADR 0150)
 - Masovna radnja ("označi sve") spaja stavke samo po vremenu, pa jednim dodirom upiše i ono što se potvrđuje pojedinačno (vakcina, pregled). Provjeri koje vrste ulaze u svaku masovnu radnju. (Pet Meds 2026-12)
+- Masovna ili teško povratna radnja na jedan dodir bez potvrde ("mark all N as given" odmah upisao sve lijekove; Undo nestane za par sekundi). Za svaku radnju koja mijenja više zapisa: dodirni je jednom i provjeri da prije upisa postoji potvrda sa spiskom ili Undo koji ostaje. Botovi ovo ne vide (slučajan zapis je ispravan podatak), a Lab persone ne dodiruju slučajno. (Pet Meds 2026-12, našao vlasnik na telefonu)
 - Zadani izbor u čarobnjaku ("ne znam") pravi obavezu za danas za sve stavke; snimi ekran odmah poslije prvog pokretanja sa zadanim izborima. (Pet Meds 2026-12)
 - Ikone statusne trake bijele na svijetloj pozadini (edge-to-edge bez `SystemUiOverlayStyle`); izmjeri kontrast piksela iza sata. (Pet Meds 2026-12, 1,16:1)
 
@@ -48,3 +49,4 @@
 Format: datum, projekat, šta je propušteno ili naučeno, koja provjera bi to uhvatila. Lekcija koja vrijedi šire ide i u sekciju 2–4.
 - 2026-12-04 (KL Pro): greške iz "Pregleda svih funkcija" (ADR 0141–0164) su uglavnom logika i dosljednost između ekrana, ne izgled; zato je uvedena 3e u `/dubinska-provjera` i 3b u `/provjera-izgleda`. Vladine primjedbe na izgled i raspored KL Pro nisu zapisane; kad ih zapiše, idu ovdje.
 - 2026-12-05 (Pet Meds, Flutter Android): `snimci.js` radi samo u pregledniku; za mobilnu aplikaciju snimaj na emulatoru preko `adb shell screencap` i `uiautomator dump` (granice elemenata u px za mjere dodirnih površina), a stanja proizvedi kroz aplikaciju (prvi start, plan, font 200 % preko `settings put system font_scale 2.0`, tamna tema preko `cmd uimode night yes`). Za snimke gradi `--profile --target-platform android-x64`: debug APK sa ovog Windowsa nije imao `libdartjni.so` i rušio se na startu (provjeri `lib/*/libdartjni.so` u APK-u). Ne šalji `adb input keyevent` u Flutter aplikaciju na emulatoru: tri puta je izazvao "isn't responding" (čekanje na KeyEvent), pa koristi dodire.
+- 2026-12-05 (Pet Meds): pregled je kod "Confirm all" provjerio samo koje vrste termina ulaze, a propustio da jedan dodir bez potvrde upisuje sve; vlasnik je to našao na telefonu. Provjera koja bi to uhvatila: za svaku masovnu radnju jedan stvarni dodir pa pogled u historiju (dodato u sekciju 4).
