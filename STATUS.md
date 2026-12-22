@@ -17,7 +17,8 @@
 1. Na T8 `node scripts/setup.js --apply` i novi chat (kickstart 0.7.7, memory 0.10.4)
 2. Radni stol, dugme „Sada predlažem“: samo prijedlog, čeka odluku (ekrani → `/provjera-izgleda`, gotov milestone bez taga → `/izdanje`, STATUS > 30 linija → `/stanje`)
 3. Krojna lista: lokalni klon na svjež `master` (stare kopije skillova 0.4.x); radi se u tom projektu
-4. Prva stvarna proba `/dubinska-provjera` i `/provjera-izgleda` na `Sole-KP`; `/trziste` i `/isplativost` na stvarnoj ideji
+4. Sedmi plugin `project-launch` (objava i marketing, [ADR 0002](docs/adr/0002-project-launch.md)): faza 0 čeka da vlasnik napravi servisni nalog za Play API i pozove ga u Play Console bez prava za Production (uputstvo u planu: https://claude.ai/artifact/BTfzejjPH1YdkAGChBkwif); zatim faza 1 (samo čitanje i nacrti) na Pet Meds Reminderu
+5. Prva stvarna proba `/dubinska-provjera` i `/provjera-izgleda` na `Sole-KP`; `/trziste` i `/isplativost` na stvarnoj ideji
 
 ## Blokeri / otvorena pitanja
 - Cloud okruženje `moji-pluginsi`: setup skripta `# v3` iz README.md i `CLAUDE_CODE_PLUGIN_DIR_WATCH=1`, pa provjera verzija u novoj sesiji
