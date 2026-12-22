@@ -90,14 +90,16 @@ function doneLines(md) {
 // Kandidati: { src, text }. Svaki je jedan red ili jedno ime fajla.
 function candidates(root, outside) {
   const out = [];
-  const add = (src, lines) => {
+  // Oznake liste i naslova („- “, „## “, „1. “, „0003 “) skidaju se samo iz teksta: red iz git loga počinje hashom,
+  // koji često počinje ciframa.
+  const add = (src, lines, marker = /^\s*[-*|#\d.]+\s*/) => {
     for (const l of lines) {
-      const text = l.replace(/^\s*[-*|#\d.]+\s*/, '').trim();
+      const text = l.replace(marker, '').trim();
       if (text.length >= 8) out.push({ src, text });
     }
   };
   if (!outside && isGitRepo(root)) {
-    add('git log', git(root, ['log', '-300', '--no-merges', '--format=%h %s']).split('\n'));
+    add('git log', git(root, ['log', '-300', '--no-merges', '--format=%h %s']).split('\n'), '');
   }
   if (!outside) {
     add('STATUS.md', doneLines(readSmall(path.join(root, 'STATUS.md'))));

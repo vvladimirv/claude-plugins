@@ -4,6 +4,8 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+const { execFileSync } = require('child_process');
 const { run } = require('../guard');
 const duplicate = require('../lib/duplicate');
 
@@ -44,6 +46,31 @@ test('već urađeno: sličan commit ili ADR se kaže, nepovezan zahtjev ne', () 
   assert.match(ctx(prompt(root, 'provjeri izvoz izvještaja u PDF')), /docs\/adr/);
   assert.strictEqual(prompt(root, 'napravi login ekran sa lozinkom'), null);
   assert.strictEqual(prompt(root, 'šta je izvještaj troškova?'), null); // pitanje nije zahtjev za rad
+});
+
+// Commit čiji hash počinje sa 8 cifara: mijenja se samo vrijeme commita dok takav ne ispadne (~40 pokušaja).
+function commitWithDigitHash(root, subject) {
+  const read = (args, input) => execFileSync('git', args, { cwd: root, input, encoding: 'utf8' }).trim();
+  const head = ['tree ' + read(['write-tree']), 'parent ' + read(['rev-parse', 'HEAD'])];
+  for (let time = 1700000000; time < 1700100000; time += 1) {
+    const who = `t <t@t> ${time} +0000`;
+    const body = Buffer.from([...head, `author ${who}`, `committer ${who}`, '', subject, ''].join('\n'));
+    const store = Buffer.concat([Buffer.from(`commit ${body.length}`), Buffer.alloc(1), body]);
+    const sha = crypto.createHash('sha1').update(store).digest('hex');
+    if (!/^[0-9]{8}/.test(sha)) continue;
+    assert.strictEqual(read(['hash-object', '-t', 'commit', '-w', '--stdin'], body), sha);
+    read(['update-ref', 'HEAD', sha]);
+    return read(['rev-parse', '--short', 'HEAD']);
+  }
+  throw new Error('nema hasha sa 8 početnih cifara');
+}
+
+test('već urađeno: hash iz git loga ostaje cijeli i kad su mu početni znakovi cifre', () => {
+  const root = h.project({ marker: true, commit: true });
+  const short = commitWithDigitHash(root, 'feat: mjesečni izvještaj troškova u PDF');
+  assert.match(short, /^[0-9]+$/);
+  const out = ctx(prompt(root, 'napravi mjesečni izvještaj troškova'));
+  assert.ok(out.includes(`git log: „${short} feat: mjesečni izvještaj troškova u PDF“`), out);
 });
 
 test('već urađeno: STATUS „Sljedeće“ je plan i ne broji se, „Radi“ se broji', () => {
