@@ -48,6 +48,17 @@ test('već urađeno: sličan commit ili ADR se kaže, nepovezan zahtjev ne', () 
   assert.strictEqual(prompt(root, 'šta je izvještaj troškova?'), null); // pitanje nije zahtjev za rad
 });
 
+test('već urađeno: naslovi commitova se čitaju iz keša, git log se ne zove na svaki zahtjev', () => {
+  const root = h.project({ marker: true, commit: true });
+  duplicate.warm(root); // keš bez commita koji slijedi
+  h.write(root, 'a.txt', 'a');
+  h.git(root, 'add', '-A');
+  h.git(root, 'commit', '-qm', 'feat: mjesečni izvještaj troškova u PDF');
+  assert.strictEqual(prompt(root, 'napravi mjesečni izvještaj troškova'), null);
+  duplicate.warm(root); // novi start sesije osvježi keš
+  assert.match(ctx(prompt(root, 'napravi mjesečni izvještaj troškova')), /git log: „/);
+});
+
 // Commit čiji hash počinje sa 8 cifara: mijenja se samo vrijeme commita dok takav ne ispadne (~40 pokušaja).
 function commitWithDigitHash(root, subject) {
   const read = (args, input) => execFileSync('git', args, { cwd: root, input, encoding: 'utf8' }).trim();
