@@ -63,3 +63,6 @@ odgovori · 3 landing i A/B · 4 mejl kampanje. Svaka faza se prvo provjeri na P
   okruženja. Brevo i GoatCounter nisu na listi dozvoljenih adresa (rade lokalno).
 - Otvoreno prije faze 1: tačni nazivi prava u Play Consoleu za servisni nalog i da li „Managed
   publishing“ mijenja ponašanje commita kroz API (provjeriti prvim commitom na internal tracku).
+
+## Dopuna 2026-12-27: A/B na landingu bez kolačića
+Netlify split testing postavlja kolačić `nf_ab`, a za A/B kolačiće izvori se ne slažu oko toga da li u EU traže pristanak. Zato plugin podrazumijevano koristi A/B bez kolačića (`templates/ab-varijanta.html`): varijanta se bira na svakom učitavanju i ništa se ne sprema na uređaj, a posjete i klikovi idu kao GoatCounter događaji. Cijena: posjetilac koji se vrati može vidjeti drugu varijantu, pa se mjeri po posjeti, ne po osobi. Netlify split ostaje opcija tek uz odluku vlasnika o kolačiću, u ADR-u projekta.

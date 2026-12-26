@@ -27,7 +27,7 @@ Većinu vremena pričaš normalno. Na kraju odgovora Claude napiše `➡️ Slje
 | Ne znaš koja grana je gotova, koja čeka koju, gdje je ostao rad | `/grane` (gotove počisti `/grane pocisti`) | git grane → pregled |
 | Novi zadatak paralelno sa ovim | `/grane nova <zadatak>` (kartica nove sesije sa preporukom modela) | zadatak → nova grana i kartica |
 | Plugini kao da ne rade, ili nov računar | `/zdravlje` | instalacija, `pravila.log`, lični sloj → izvještaj |
-| Android aplikacija ide na Google Play: plan izdanja, tekstovi za Play, recenzije, kako ide prema cilju | `/plan-objave [verzija]` · `/store-tekst` · `/recenzije` · `/izvjestaj-objave` (na Play piše tek kad odobriš: test track, listing, odgovor; Production pokrećeš ti u Play Consoleu) | Play trackovi, listing i recenzije + repo → lista koraka, `docs/play/`, odgovori, izdanje na test tracku |
+| Android aplikacija ide na Google Play: plan izdanja, tekstovi za Play, recenzije, landing, A/B test, kako ide prema cilju | `/plan-objave [verzija]` · `/store-tekst` · `/recenzije` · `/landing` · `/ab-test` · `/izvjestaj-objave` (na Play piše tek kad odobriš: test track, listing, odgovor; Production pokrećeš ti u Play Consoleu) | Play trackovi, listing i recenzije + repo → lista koraka, `docs/play/`, odgovori, izdanje na test tracku |
 | Aplikacija treba da radi bez Claudea | `/objavi` (na ovom računaru, na kućnoj mreži ili na internetu) | `docs/VIZIJA.md` → `README.md` (`Kako se koristi`) |
 | Prva verzija gotova | `/izdanje` (Claude ga sam predloži) | → `CHANGELOG.md`, git tag |
 | Poruka „Razgovor je velik" | kad završi korak: `/kraj-sesije`, pa nova sesija | — |
@@ -61,6 +61,7 @@ Jedna situacija, jedna komanda. Ne moraš ih pamtiti: napiši šta se desilo, a 
 | Dodaje se biblioteka ili se donosi tehnička odluka | `/adr <odluka>` |
 | Nova verzija Android aplikacije treba na Google Play | `/plan-objave` |
 | Aplikacija je na Playu: šta pišu korisnici, jesmo li blizu cilja | `/recenzije`, `/izvjestaj-objave` |
+| Landing ide u objavu, ili treba vidjeti koja varijanta bolje prodaje | `/landing`, `/ab-test` |
 | Isto pravilo se zaboravilo drugi put | `/pravilo-u-hook` |
 | Pitaš se koliko ste odmakli i kasnite li | `/napredak` |
 | `STATUS.md` ne odgovara stvarnosti ili je predug | `/stanje` |
