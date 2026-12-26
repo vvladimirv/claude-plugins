@@ -23,7 +23,7 @@ Većinu vremena pričaš normalno. Na kraju odgovora Claude napiše `➡️ Slje
 | Ideja za nešto drugo | `/ideja <opis>` | opis → prvo provjera „imam li ovo već“, pa repo `C:\dev\ideje` |
 | Nešto se pokvarilo, a radilo je | `/vrati` (predomislio si se: `/vrati poništi`) | git → zadnje stanje koje je radilo |
 | Ne razumiješ upozorenje | `objasni mi ovo upozorenje i riješi ga` | — |
-| Izgubio si se | `ne znam šta sad, vodi me` ili `/pomoc` · u desktop aplikaciji panel **Radni stol** pored chata (`/radni-stol`): gdje si stao i dugmad za ove komande | ovaj podsjetnik |
+| Izgubio si se | `ne znam šta sad, vodi me` ili `/pomoc` · pregled svih projekata i onoga što čeka tebe: privatna stranica **Firma** (link u `claude-licno/firma/FIRMA_MASTER_STATE.md`) | ovaj podsjetnik |
 | Ne znaš koja grana je gotova, koja čeka koju, gdje je ostao rad | `/grane` (gotove počisti `/grane pocisti`) | git grane → pregled |
 | Novi zadatak paralelno sa ovim | `/grane nova <zadatak>` (kartica nove sesije sa preporukom modela) | zadatak → nova grana i kartica |
 | Plugini kao da ne rade, ili nov računar | `/zdravlje` | instalacija, `pravila.log`, lični sloj → izvještaj |
@@ -75,7 +75,6 @@ Jedna situacija, jedna komanda. Ne moraš ih pamtiti: napiši šta se desilo, a 
 | Brava drži folder, a ta sesija je zatvorena | `/preuzmi-lock` |
 | Blokada ti trenutno smeta (tajne ostaju zaštićene) | `/pravila-pauza [minuta]` |
 | Hook javlja grešku, usporava ili je nov računar | `/zdravlje` |
-| Hoćeš panel sa dugmadima pored chata | `/radni-stol` |
 | Ne znaš koju komandu da kucaš | `/pomoc` |
 | Završavaš rad ili je razgovor velik | `/kraj-sesije` |
 
@@ -137,7 +136,7 @@ Preporuku za sljedeći zadatak daju kartica nove sesije (`/kraj-sesije`, `/grane
 5. Jedan agent = jedan folder (worktree) = jedna grana.
 
 ## Plugini
-Sedam pluginova (guard, memory, kickstart, quality, market, launch, radni-stol). Repo: `C:\dev\claude-plugins` (GitHub: vvladimirv/claude-plugins) · instalacija i ažuriranje: `README.md` u tom repou.
+Šest pluginova (guard, memory, kickstart, quality, market, launch). Panel `radni-stol` je ugašen 2026-12-26; kod je ostao u repou. Repo: `C:\dev\claude-plugins` (GitHub: vvladimirv/claude-plugins) · instalacija i ažuriranje: `README.md` u tom repou.
 
 
 ## Instalacija pluginova
