@@ -18,8 +18,18 @@ function gitRoot(dir) {
   } catch { return null; }
 }
 
+// Stvarna putanja: na Windowsu git daje dugo ime (runneradmin), a tmpdir kratko (RUNNER~1); i velika/mala slova.
+function real(p) {
+  const abs = path.resolve(p);
+  let out;
+  try { out = fs.realpathSync.native(abs); } catch {
+    try { out = path.join(fs.realpathSync.native(path.dirname(abs)), path.basename(abs)); } catch { out = abs; }
+  }
+  return process.platform === 'win32' ? out.toLowerCase() : out;
+}
+
 function inside(child, parent) {
-  const rel = path.relative(path.resolve(parent), path.resolve(child));
+  const rel = path.relative(real(parent), real(child));
   return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
 }
 

@@ -52,7 +52,7 @@
     {
       "name": "project-launch",
       "description": "Objava i marketing aplikacije na Google Playu: plan izdanja, tekstovi za store i \"šta je novo\", nacrti odgovora na recenzije, sedmični izvještaj prema cilju (/plan-objave, /store-tekst, /recenzije, /izvjestaj-objave); Play API samo čita, Production ostaje vlasniku",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./plugins/project-launch",
       "category": "development"
     }
