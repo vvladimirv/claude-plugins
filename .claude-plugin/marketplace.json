@@ -10,7 +10,7 @@
     {
       "name": "project-kickstart",
       "description": "Start projekta: intervju, stack, arhitektura, blueprint, dokumenti, pre-commit i CI, ili lagani start za male aplikacije (/kickstart, /nova-funkcija, /ui-izmjena, /adr, /pomoc; agenti arhitekta i ux-recenzent)",
-      "version": "0.7.11",
+      "version": "0.7.12",
       "source": "./plugins/project-kickstart",
       "category": "development"
     },
@@ -51,8 +51,8 @@
     },
     {
       "name": "project-launch",
-      "description": "Objava i marketing aplikacije na Google Playu: plan izdanja, tekstovi za store i \"šta je novo\", nacrti odgovora na recenzije, sedmični izvještaj prema cilju (/plan-objave, /store-tekst, /recenzije, /izvjestaj-objave); Play API samo čita, Production ostaje vlasniku",
-      "version": "0.1.1",
+      "description": "Objava i marketing aplikacije na Google Playu: plan izdanja i upload na test track, tekstovi za store i \"šta je novo\", odgovori na recenzije, sedmični izvještaj prema cilju (/plan-objave, /store-tekst, /recenzije, /izvjestaj-objave); na Play piše tek uz odobrenje vlasnika, Production nikad",
+      "version": "0.2.0",
       "source": "./plugins/project-launch",
       "category": "development"
     }
