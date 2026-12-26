@@ -1,6 +1,6 @@
 # Zajednički sistem pluginova za Claude Code
 
-Izvor je ovaj repozitorij. Šest pluginova su odvojeni paketi; svaki radi bez npm zavisnosti.
+Izvor je ovaj repozitorij. Sedam pluginova su odvojeni paketi; svaki radi bez npm zavisnosti.
 Claude čita `.claude-plugin` (manifest svakog plugina i `marketplace.json`). Test čuva jednake verzije.
 Codex podrška je uklonjena 2026-11-28 (manifesti, profili) i 2026-11-30 (`/codex-worktree`, patch u guardu, kopije agenata kao skillovi); vraća se iz git historije ako zatreba.
 Instalacijski cache nije mjesto za ručne popravke. Izmjena ide u izvor, pa test, verzija i setup.

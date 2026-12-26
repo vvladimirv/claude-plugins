@@ -10,7 +10,7 @@
     {
       "name": "project-kickstart",
       "description": "Start projekta: intervju, stack, arhitektura, blueprint, dokumenti, pre-commit i CI, ili lagani start za male aplikacije (/kickstart, /nova-funkcija, /ui-izmjena, /adr, /pomoc; agenti arhitekta i ux-recenzent)",
-      "version": "0.7.9",
+      "version": "0.7.10",
       "source": "./plugins/project-kickstart",
       "category": "development"
     },
@@ -24,7 +24,7 @@
     {
       "name": "project-guard",
       "description": "Pravila koja mašina provjerava: tajne, kapija kickstarta, brava sesija, limit fajlova, čuvar obima, zavisnosti = ADR, mapa grana (/grane, /zdravlje, /pravila-pauza, /preuzmi-lock, /novi-projekat, /ideja, /pravilo-u-hook)",
-      "version": "0.13.5",
+      "version": "0.13.6",
       "source": "./plugins/project-guard",
       "category": "development"
     },
@@ -47,6 +47,13 @@
       "description": "Panel Radni stol pored chata u desktop aplikaciji: gdje sam stao, dugmad koja upišu komandu u polje (nikad ne šalju) i pregled svih projekata; samo čita (/radni-stol)",
       "version": "0.1.4",
       "source": "./plugins/radni-stol",
+      "category": "development"
+    },
+    {
+      "name": "project-launch",
+      "description": "Objava i marketing aplikacije na Google Playu: plan izdanja, tekstovi za store i \"šta je novo\", nacrti odgovora na recenzije, sedmični izvještaj prema cilju (/plan-objave, /store-tekst, /recenzije, /izvjestaj-objave); Play API samo čita, Production ostaje vlasniku",
+      "version": "0.1.0",
+      "source": "./plugins/project-launch",
       "category": "development"
     }
   ]
