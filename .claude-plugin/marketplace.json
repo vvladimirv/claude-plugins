@@ -38,7 +38,7 @@
     {
       "name": "project-market",
       "description": "Tržište i isplativost aplikacije prije i tokom razvoja: konkurenti, cijene, potražnja i niše sa izvorima za svaki broj (/trziste), troškovi, prihodi, prag isplativosti u tri scenarija i presuda (/isplativost)",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "source": "./plugins/project-market",
       "category": "development"
     },
