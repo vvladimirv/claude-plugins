@@ -1,0 +1,32 @@
+<!-- A/B bez kolačića (project-launch). Ubaci u <head> prije ostalih skripti, a na <html> dodaj
+     data-ab-test="<ime-testa>". Elementi varijanti: data-ab="a" i data-ab="b".
+     Varijanta se bira na svakom učitavanju i ništa se ne sprema na uređaj (nema kolačića ni
+     localStorage), pa pristanak za kolačiće nije potreban. Posljedica: posjetilac koji se vrati
+     može vidjeti drugu varijantu; mjeri se po posjeti, ne po osobi.
+     Prikaz određene varijante za provjeru: ?ab=a ili ?ab=b. Bez JavaScripta se vidi A. -->
+<style>
+  html:not([data-ab="b"]) [data-ab="b"], html[data-ab="b"] [data-ab="a"] { display: none !important; }
+</style>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var test = root.getAttribute('data-ab-test');
+    if (!test) return;
+    var forced = new URLSearchParams(location.search).get('ab');
+    var v = forced === 'a' || forced === 'b' ? forced : (Math.random() < 0.5 ? 'a' : 'b');
+    root.setAttribute('data-ab', v);
+    var suffix = '-' + test + '-' + v;
+    document.addEventListener('DOMContentLoaded', function () {
+      // Klikovi koje landing već broji (data-event) dobiju oznaku varijante.
+      document.querySelectorAll('[data-event]').forEach(function (el) { el.setAttribute('data-event', el.getAttribute('data-event') + suffix); });
+    });
+    // Posjeta varijante kao GoatCounter događaj, kad se count.js učita (najviše 10 s).
+    var tries = 0;
+    var t = setInterval(function () {
+      if (window.goatcounter && window.goatcounter.count) {
+        clearInterval(t);
+        if (!forced) window.goatcounter.count({ path: 'ab-view' + suffix, title: 'A/B ' + test + ' ' + v, event: true });
+      } else if (++tries > 50) clearInterval(t);
+    }, 200);
+  })();
+</script>
