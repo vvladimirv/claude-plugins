@@ -23,6 +23,10 @@ Zahtjev: `$ARGUMENTS`
 - Pročitaj šta postoji: `docs/TRZISTE.md` (prethodno istraživanje), `docs/VIZIJA.md`, `docs/INVENTAR-FUNKCIJA.md`, `STATUS.md`, `README.md`.
 - **Režim:** argument je nova ideja → *nova ideja*. Argument je prazan, a projekat ima VIZIJA ili kod → *postojeći projekat* (cilj je i prijedlog šta dalje razvijati). Prazno i bez projekta → pitaj za ideju i stani.
 - Ako `docs/TRZISTE.md` već postoji, ne počinji ispočetka: dopuni ga i na vrhu upiši datum osvježavanja.
+- **Ranija istraživanja:** registar je `<korijen projekata>/claude-licno/znanje/istrazivanja/REGISTAR.md` (korijen je prva linija iz `~/.claude/kickstart-korijeni.txt`, inače `C:\dev`; u cloudu repo `claude-licno` ako je priključen). Prvo `git -C <claude-licno> pull --ff-only`, pa traži po temi, sinonimima i konkurentima. Nema registra → reci to jednom rečenicom i nastavi.
+  - Isto ili slično istraživanje postoji → pročitaj ga prije pretrage (sa zadane grane: `git -C <repo> fetch`, pa `git show origin/HEAD:<putanja>`) i reci korisniku šta se preuzima, a šta fali. Istražuj samo ono što fali.
+  - „Važi do“ je prošlo → provjeri ponovo samo cijene, konkurente i tvrdnje koje mijenjaju odluku. Preuzeti podatak zadržava svoj izvor i **stari** datum pristupa dok se ne provjeri.
+  - Ranija tvrdnja i novi izvor se ne slažu → napiši oba i datum.
 - Bez alata za pretragu weba (WebSearch/WebFetch) reci to odmah: izvještaj tada sadrži samo pretpostavke i listu šta treba provjeriti.
 
 ## 1. Razjasni (najviše 3 pitanja, samo ono što fali)
@@ -80,5 +84,8 @@ Upiši ili dopuni `docs/TRZISTE.md`:
 
 Sekciju `## Isplativost` piše `/isplativost`. Ne briši je pri osvježavanju.
 
-## 6. Kraj
-Sažetak u odgovoru (do 8 linija), pa sljedeći korak: `/isplativost` za odluku da li se gradi.
+## 6. Registar
+Ako registar iz koraka 0 postoji, dopuni ga: jedan dokument je jedan red, u obliku koji fajl već ima (tema, područje, datumi, važi do, broj izvora, pouzdanost, ograničenja, projekti, putanja). Za dopunu promijeni postojeći red. Ako je iskorišteno tuđe istraživanje, dodaj ovaj projekat u njegovu kolonu „Koriste“. Bez podataka kupaca i tajni. Zatim u `claude-licno` commit samo tog fajla, `istrazivanja: <tema>`, i push; ne uspije push → ostavi commit i reci jednom rečenicom. Red upiši tek kad je izvještaj commitovan u svom repou; inače reci da red čeka.
+
+## 7. Kraj
+Sažetak u odgovoru (do 8 linija), uz jednu rečenicu šta je preuzeto iz ranijih istraživanja, pa sljedeći korak: `/isplativost` za odluku da li se gradi.
