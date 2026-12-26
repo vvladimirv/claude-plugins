@@ -9,6 +9,7 @@
 - Svi projekti: `/gdje-smo` (tabela, upozorenja, jedna preporuka); guard: chat van projekta, „već urađeno“ prije rada, blaži čuvar obima bez VIZIJA.md; `/izdanje` predlaže provjere, `/kraj-sesije` nudi najviše jednu komandu po situaciji (ista tabela situacija u PODSJETNIKU → „Tok rada“)
 - `project-memory`: STATUS u kontekstu (≤ 30 linija, isto pravilo kao `/stanje`), napredak, pomoćne sesije, `/kraj-sesije` (ff-only, push po pravilu projekta, linija „Zadnja sesija“ u STATUS-u, pitanje za lekciju u `claude-licno/znanje/`), `/stanje`, `/vrati`, `/objavi`, `/izdanje`, `/docs-audit`
 - `project-kickstart`: `/kickstart` (`--lagano`, `--postojeci`, `--nadogradi`), `/nova-funkcija`, `/ui-izmjena` (maketa kroz `/mockup-izgleda` kad postoji), `/adr`, `/pomoc`, agenti `arhitekta` i `ux-recenzent`
+- `project-launch` (ADR 0002, faza 1): `/plan-objave`, `/store-tekst`, `/recenzije`, `/izvjestaj-objave`; `scripts/play.js` čita Play Developer API (trackovi, listing, recenzije), pisanje odbija.
 - `project-quality`: `/dubinska-provjera`, `/provjera-izgleda`, `/mockup-izgleda`, `/balans` · `project-market`: `/trziste`, `/isplativost`
 - Testovi čuvaju: verziju plugina uz svaku izmjenu (`test/plugin-hash.js --upisi`), `model:` u skillovima, kopije funkcija guard → memory. CI: `plugins.yml` (Windows i Linux), `ci.yml` (Linux + `claude plugin validate .`).
 - `radni-stol` (ADR 0001): panel pored chata u desktop aplikaciji (gdje sam stao, dugmad koja samo upišu komandu, svi projekti); testovi `claude plugin test plugins/radni-stol` i u CI-ju.
@@ -17,7 +18,8 @@
 1. Na T8 `node scripts/setup.js --apply` i novi chat (kickstart 0.7.7, memory 0.10.4)
 2. Radni stol, dugme „Sada predlažem“: samo prijedlog, čeka odluku (ekrani → `/provjera-izgleda`, gotov milestone bez taga → `/izdanje`, STATUS > 30 linija → `/stanje`)
 3. Krojna lista: lokalni klon na svjež `master` (stare kopije skillova 0.4.x); radi se u tom projektu
-4. Prva stvarna proba `/dubinska-provjera` i `/provjera-izgleda` na `Sole-KP`; `/trziste` i `/isplativost` na stvarnoj ideji
+4. `project-launch` (ADR 0002): faza 0 gotova 2026-12-26 (servisni nalog bez prava za Production; probno čitanje trackova Pet Medsa prošlo sa vlasnikovog računara). Faza 1 u PR-u: `play.js` (samo čitanje) i skillovi `/plan-objave`, `/store-tekst`, `/recenzije`, `/izvjestaj-objave`. Poslije spajanja: na računaru sa ključem `node scripts/setup.js --apply`, `~/.claude/project-launch.json` sa putanjom ključa, pa `/plan-objave` u Pet Meds repou. Plan: https://claude.ai/artifact/BTfzejjPH1YdkAGChBkwif
+5. Prva stvarna proba `/dubinska-provjera` i `/provjera-izgleda` na `Sole-KP`; `/trziste` i `/isplativost` na stvarnoj ideji
 
 ## Blokeri / otvorena pitanja
 - Cloud okruženje `moji-pluginsi`: setup skripta `# v3` iz README.md i `CLAUDE_CODE_PLUGIN_DIR_WATCH=1`, pa provjera verzija u novoj sesiji

@@ -1,11 +1,15 @@
 {
   "project-guard": {
-    "verzija": "0.13.5",
-    "hash": "96b1b390c8b02f0c"
+    "verzija": "0.13.6",
+    "hash": "d6efa0c9b4aac88f"
   },
   "project-kickstart": {
-    "verzija": "0.7.9",
-    "hash": "3c2eb40c6d57ad63"
+    "verzija": "0.7.10",
+    "hash": "065ac7fefb03b89c"
+  },
+  "project-launch": {
+    "verzija": "0.1.1",
+    "hash": "9284a97027e0409c"
   },
   "project-market": {
     "verzija": "0.1.2",

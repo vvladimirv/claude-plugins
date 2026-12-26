@@ -1,0 +1,9 @@
+{
+  "name": "project-launch",
+  "version": "0.1.1",
+  "description": "Objava i marketing aplikacije na Google Playu: plan izdanja, tekstovi za store i \"šta je novo\", nacrti odgovora na recenzije, sedmični izvještaj prema cilju (/plan-objave, /store-tekst, /recenzije, /izvjestaj-objave); Play API samo čita, Production ostaje vlasniku",
+  "author": {
+    "name": "vvladimirv",
+    "email": "330362@gmail.com"
+  }
+}

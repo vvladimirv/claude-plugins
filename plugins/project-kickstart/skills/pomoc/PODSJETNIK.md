@@ -27,6 +27,7 @@ Većinu vremena pričaš normalno. Na kraju odgovora Claude napiše `➡️ Slje
 | Ne znaš koja grana je gotova, koja čeka koju, gdje je ostao rad | `/grane` (gotove počisti `/grane pocisti`) | git grane → pregled |
 | Novi zadatak paralelno sa ovim | `/grane nova <zadatak>` (kartica nove sesije sa preporukom modela) | zadatak → nova grana i kartica |
 | Plugini kao da ne rade, ili nov računar | `/zdravlje` | instalacija, `pravila.log`, lični sloj → izvještaj |
+| Android aplikacija ide na Google Play: plan izdanja, tekstovi za Play, recenzije, kako ide prema cilju | `/plan-objave [verzija]` · `/store-tekst` · `/recenzije` · `/izvjestaj-objave` (Play API samo čita; Production pokrećeš ti u Play Consoleu) | Play trackovi, listing i recenzije + repo → lista koraka, `docs/play/`, nacrti odgovora |
 | Aplikacija treba da radi bez Claudea | `/objavi` (na ovom računaru, na kućnoj mreži ili na internetu) | `docs/VIZIJA.md` → `README.md` (`Kako se koristi`) |
 | Prva verzija gotova | `/izdanje` (Claude ga sam predloži) | → `CHANGELOG.md`, git tag |
 | Poruka „Razgovor je velik" | kad završi korak: `/kraj-sesije`, pa nova sesija | — |
@@ -58,6 +59,8 @@ Jedna situacija, jedna komanda. Ne moraš ih pamtiti: napiši šta se desilo, a 
 | Projekat ima obavezne provjere i treba dokaz da prolaze | `/provjera` |
 | Prije prihvatanja važne izmjene (obračun, migracija, pristup) | `/pregled-izmjene` |
 | Dodaje se biblioteka ili se donosi tehnička odluka | `/adr <odluka>` |
+| Nova verzija Android aplikacije treba na Google Play | `/plan-objave` |
+| Aplikacija je na Playu: šta pišu korisnici, jesmo li blizu cilja | `/recenzije`, `/izvjestaj-objave` |
 | Isto pravilo se zaboravilo drugi put | `/pravilo-u-hook` |
 | Pitaš se koliko ste odmakli i kasnite li | `/napredak` |
 | `STATUS.md` ne odgovara stvarnosti ili je predug | `/stanje` |
@@ -134,11 +137,11 @@ Preporuku za sljedeći zadatak daju kartica nove sesije (`/kraj-sesije`, `/grane
 5. Jedan agent = jedan folder (worktree) = jedna grana.
 
 ## Plugini
-Šest pluginova (guard, memory, kickstart, quality, market, radni-stol). Repo: `C:\dev\claude-plugins` (GitHub: vvladimirv/claude-plugins) · instalacija i ažuriranje: `README.md` u tom repou.
+Sedam pluginova (guard, memory, kickstart, quality, market, launch, radni-stol). Repo: `C:\dev\claude-plugins` (GitHub: vvladimirv/claude-plugins) · instalacija i ažuriranje: `README.md` u tom repou.
 
 
 ## Instalacija pluginova
-- Jedan repozitorij i šest paketa. `node scripts/setup.js` u repozitoriju prikazuje plan, `--apply` ažurira korisničku Claude instalaciju. Projektne instalacije se ne brišu.
+- Jedan repozitorij i sedam paketa. `node scripts/setup.js` u repozitoriju prikazuje plan, `--apply` ažurira korisničku Claude instalaciju. Projektne instalacije se ne brišu.
 - Shell i MCP nisu opći sigurnosni sandbox; nepodržane putanje ne predstavljaju potvrđenu zaštitu.
 - `/zdravlje`: razlikuje opaženo izvršavanje hooka od potpune pokrivenosti; provjerava i svježinu dokaza projekta.
 - `/provjera`: `.agent-checks.json` definiše obavezne komande; stage namjeravanih fajlova → runner → commit. Novi sadržaj ili Git indeks poništava raniji dokaz. Runner provjerava izlazni status, a projektna skripta mora odbiti nula testova i preskočene obavezne grupe.
